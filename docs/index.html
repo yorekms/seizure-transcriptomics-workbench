@@ -209,6 +209,9 @@
     color: #6ee7b7; text-decoration: none; font-size: 12px; font-weight: 700;
   }
   .csv-dl-btn:hover { background: rgba(16, 185, 129, 0.28); color: #fff; }
+  .csv-dl-btn[hidden] { display: none; }
+  #inventory-note { margin-bottom: 12px; }
+  #inventory-note a { color: var(--sky); }
 
   .tbl-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #091020; max-height: 520px; overflow-y: auto; }
   table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.3px; }
@@ -560,9 +563,13 @@
       <input id="tbl-search" class="search-input" type="search" placeholder="Filter rows by gene symbol, GEO accession, panel, species, or note&hellip;">
       <div class="tbl-meta">
         <span id="tbl-count">Loading&hellip;</span>
-        <a id="tbl-csv-link" class="csv-dl-btn" href="assets/data/Table_2_extended_Rab_probabilities.csv" download>&#x2B07; Download Raw CSV</a>
+        <a id="tbl-csv-link" class="csv-dl-btn" href="assets/data/Table_2_extended_Rab_probabilities.csv" download>Download CSV</a>
+        <a id="tbl-down-link" class="csv-dl-btn" href="assets/data/Shared_gene_all_three_down.csv" download hidden>Download 21 decreases (CSV)</a>
+        <a id="tbl-analysis-link" class="csv-dl-btn" href="assets/supplements/Seizure_Overlap_Sensitivity.zip" download hidden>Download data and Python script (ZIP)</a>
       </div>
     </div>
+
+    <p id="inventory-note" class="sec-note" hidden>The CSV retains the original reference numbers. For current citations, see <a href="assets/Seizure_Transcriptomics_Workbench_Preprint_Yorek.pdf?v=20261210#page=19" target="_blank" rel="noopener">Table 1 in the revised preprint (pp. 19–20)</a>.</p>
 
     <div class="tbl-scroll">
       <table class="data-tbl" id="data-table">
@@ -807,7 +814,7 @@
       ]
     },
     shared: {
-      csv: 'assets/data/Shared_gene_all_three_down.csv',
+      csv: 'assets/data/Shared_gene_all_three_up.csv',
       cols: [
         { k: '_dir', lbl: 'Direction', html: r => r._dir === 'UP' ? '<span class="badge-dir badge-up">ALL-3 UP</span>' : '<span class="badge-dir badge-down">ALL-3 DOWN</span>' },
         { k: 'HumanSymbol', lbl: 'Human Symbol', cls: 'mono' },
@@ -841,7 +848,8 @@
         { k: 'Exposed_Control_N', lbl: 'Exp / Ctrl N' },
         { k: 'SavedContrasts', lbl: 'Contrasts', num: true },
         { k: 'DesignCaution', lbl: 'Design Caution' },
-        { k: 'ReferenceURLs', lbl: 'Primary Links', html: r => linkifyUrls(r.ReferenceURLs) }
+        { k: 'ReferenceURLs', lbl: 'Primary Links', html: r => linkifyUrls(r.ReferenceURLs ||
+          (/^GSE\d+$/.test(r.Study) ? 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=' + r.Study : '')) }
       ]
     },
     support: {
@@ -890,7 +898,12 @@
     }
 
     document.getElementById('tbl-count').textContent = 'Showing ' + rows.length + ' of ' + (DATA[activeTab] || []).length + ' rows';
-    document.getElementById('tbl-csv-link').href = cfg.csv;
+    const csvLink = document.getElementById('tbl-csv-link');
+    csvLink.href = cfg.csv;
+    csvLink.textContent = activeTab === 'shared' ? 'Download 8 increases (CSV)' : 'Download CSV';
+    document.getElementById('tbl-down-link').hidden = activeTab !== 'shared';
+    document.getElementById('tbl-analysis-link').hidden = activeTab !== 'support';
+    document.getElementById('inventory-note').hidden = activeTab !== 'studies';
 
     const head = document.getElementById('tbl-head');
     head.innerHTML = '<tr>' + cfg.cols.map(c => {
@@ -935,8 +948,8 @@
 
   Promise.all([
     fetch('assets/data/Table_2_extended_Rab_probabilities.csv').then(r => r.text()).then(parseCSV),
-    fetch('assets/data/Shared_gene_all_three_up.csv').then(r => r.text()).then(parseCSV),
-    fetch('assets/data/Shared_gene_all_three_down.csv').then(r => r.text()).then(parseCSV),
+    fetch(TAB_CONFIG.shared.csv).then(r => r.text()).then(parseCSV),
+    fetch(document.getElementById('tbl-down-link').href).then(r => r.text()).then(parseCSV),
     fetch('assets/data/Table_3__panel_forecast_performance.csv').then(r => r.text()).then(parseCSV),
     fetch('assets/data/Table_1_extended_source_inventory.csv').then(r => r.text()).then(parseCSV),
     fetch('assets/data/Table_4_core_and_context_observations.csv').then(r => r.text()).then(parseCSV),
