@@ -286,10 +286,10 @@
     <div class="eyebrow">Seizure Bioinformatics &bull; Cross-Species Transcriptomics &bull; Software Suite v0.7.4.3</div>
     <h1>Seizure Transcriptomics Workbench: A Traceable Framework for Rab-Associated Pathway Analysis and Neuronal Effect Forecasting</h1>
     <div class="authors">Matthew S. Yorek, M.S.</div>
-    <div class="affil">Research Scientist, Department of Anesthesiology, University of Virginia, Charlottesville, VA &bull; Open Preprint &amp; Reproducible Research Portal</div>
+    <div class="affil">Research Scientist, Department of Anesthesiology, University of Virginia, Charlottesville, VA &bull; Revised preprint &bull; 10 December 2026</div>
     <p class="sub">Traceable multi-species integration of <strong>44 source contrasts across 15 public GEO accessions</strong> (plus two prior-estimation resources and the external 16-donor human <strong>Epilepsy19</strong> neuronal cohort), uniting a 311-gene predefined atlas, R <code>edgeR</code>/<code>limma-voom</code> &amp; MATLAB/Python empirical-Bayes adapters, and retrospective Bayesian expression-effect forecasting.</p>
     <div class="pill-bar">
-      <a class="nav-pill featured" href="assets/Seizure_Transcriptomics_Workbench_Preprint_Yorek.pdf" target="_blank" rel="noopener">&#x1F4C4; Read / Download Full Preprint PDF (54 pp)</a>
+      <a class="nav-pill featured" href="assets/Seizure_Transcriptomics_Workbench_Preprint_Yorek.pdf?v=20261210" target="_blank" rel="noopener">&#x1F4C4; Read the revised preprint (PDF, 39 pages)</a>
       <a class="nav-pill rose" href="https://yorekms.github.io/condensate-pharmacology/" target="_blank" rel="noopener">&#x1F9EA; Open Preprints Hub (Papers #1&ndash;#2 &amp; Book)</a>
       <a class="nav-pill" style="border-color:rgba(167,139,250,0.45);color:#ddd6fe;background:rgba(76,29,149,0.28);" href="https://doi.org/10.5281/zenodo.24509495" target="_blank" rel="noopener">&#x1F4D8; IDR &amp; LLPS Atlas Book (Zenodo DOI)</a>
       <a class="nav-pill" href="https://my-scientist.carrd.co" target="_blank" rel="noopener">&#x1F310; my-scientist.carrd.co</a>
@@ -324,38 +324,42 @@
     </div>
     <div class="kpi am">
       <div class="kpi-val">29 <span class="kpi-unit">3-Species Shared</span></div>
-      <div class="kpi-desc"><strong>8 increases</strong> &amp; <strong>21 decreases</strong> (including <code>RAB3A</code> &amp; <code>SLC6A1</code>) across human, mouse &amp; rat under strict orthology.</div>
+      <div class="kpi-desc"><strong>8 increases and 21 decreases</strong> met the original rule. Two decreases recurred in at least two GEO series in both mice and rats.</div>
     </div>
     <div class="kpi vi">
       <div class="kpi-val">96.0% <span class="kpi-unit">95% PI Coverage</span></div>
-      <div class="kpi-desc">226 scored candidates vs. human neuronal donors (47.3% point-sign agreement; <strong>+0.0325</strong> mean log-score gain over default).</div>
+      <div class="kpi-desc">The intervals covered 217 of 226 external estimates. Forecasts agreed with the observed direction for <strong>107 of 226 (47.3%)</strong>.</div>
     </div>
   </div>
 
   <!-- ABSTRACT & METHODOLOGICAL ARCHITECTURE -->
   <section id="abstract" class="panel">
-    <div class="sec-eyebrow">Manuscript Overview &bull; Frozen Evidence Set</div>
+    <div class="sec-eyebrow">Revised preprint &bull; September 2026 data</div>
     <div class="sec-hdr">
-      <h2>Abstract &amp; Traceable Study Architecture</h2>
-      <span class="sec-note">5 Main Figures &bull; 4 Editable Tables &bull; Complete Frozen CSVs</span>
+      <h2>Abstract and methods</h2>
+      <span class="sec-note">5 main figures &bull; 5 tables &bull; 10 December 2026</span>
     </div>
     <div class="abstract-grid">
       <div class="abs-box">
         <h3>Background</h3>
-        <p>Seizure transcriptomes differ in species, tissue composition, and timing, complicating the interpretation of genes that motivate mechanistic experiments (including laboratory observations of seizures and early death in <em>Rab7-flox &times; CamkII-Cre</em> mice). We developed a traceable workflow to assess Rab-associated endosomal, lysosomal, and phagosomal expression, and to evaluate whether earlier rodent effects inform another human neuronal cohort.</p>
+        <p>How consistently do genes involved in Rab-dependent membrane trafficking change expression across seizure models? We compared 44 contrasts from 15 GEO series and a 311-gene atlas, then evaluated rodent-based forecasts in neurons from 16 human donors.</p>
       </div>
       <div class="abs-box">
         <h3>Results</h3>
-        <p>Seizure Transcriptomics Workbench organized 44 source contrasts and a 311-gene predefined atlas. Ten of 14 motivating Rab genes decreased in the human NeuN<sup>+</sup> reference (<code>GSE140393</code>). Under a selected-contrast directional rule, 8 increases and 21 decreases were shared across human, mouse, and rat, including <code>RAB3A</code>. Retrospective Bayesian evaluation scored 226 candidates against donor-level human neuronal data (<code>Epilepsy19</code>): 47.3% point-sign agreement, 96.0% 95%-predictive-interval coverage, and +0.0325 mean log-score increment over the default model. Historical P(decrease) was 0.683 (<code>RAB3A</code>), 0.563 (<code>RAB14</code>), 0.502 (<code>RAB4A</code>), 0.494 (<code>RAB5A</code>), and 0.460 (<code>RAB21</code>); <code>VIM</code> alone combined a high-probability (&ge;0.90) direction forecast with external adjusted-P threshold crossing.</p>
+        <p>In the human neuronal reference (<code>GSE140393</code>), 13 of 14 Rab genes had lower expression estimates in temporal lobe epilepsy. Ten met the adjusted <em>P</em> &lt; 0.05 threshold. In <code>Epilepsy19</code>, none of the 13 measured Rab genes met that threshold. Across 226 genes, 95% observation-predictive intervals covered 96.0% of external estimates, while 47.3% of forecasts agreed in direction.</p>
       </div>
       <div class="abs-box">
         <h3>Conclusions</h3>
-        <p>The workflow preserves motivating genes alongside shared signals, uncertainty, and missingness. Results support targeted investigation of membrane-trafficking machinery while showing limited directional transfer from heterogeneous rodent models to human neuronal observations. Continuous probabilities refine experimental prioritization without converting uncertain associations into overstated hits.</p>
+        <p>Both <code>RAB3A</code> and <code>C5orf51</code> (<code>RIMOC1</code>) relied on the same 8-hour mouse comparison for inclusion in the three-species overlap. They suggest distinct experiments on synaptic release during repeated stimulation and RAB7A recruitment to damaged mitochondria. The broad forecast intervals gave limited guidance about the direction of human expression changes.</p>
       </div>
     </div>
 
     <div class="callout">
-      <strong>Explicit Scope &amp; Statistical Guardrail:</strong> This framework evaluates <strong>retrospective expression-effect forecasting</strong> across public transcriptomic cohorts&mdash;not prospective clinical seizure-status prediction. Contrast bundles sharing animals or controls are tracked explicitly and never counted as independent studies; unavailable measurements and unmapped orthologs remain visibly marked rather than coerced to zero.
+      <strong>How often did the expression changes recur?</strong> Of the 29 genes shared across humans, mice and rats, five retained support when we required two qualifying contrasts per rodent species. Three met the two-cohort-label requirement. Only <strong>HLF and SLC6A1</strong> met the two-series requirement. This post hoc check used the original lists. Different accessions can share samples.
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+        <a class="csv-dl-btn" href="#tables" id="open-support">Explore Table 5</a>
+        <a class="csv-dl-btn" href="assets/supplements/Seizure_Overlap_Sensitivity.zip" download>Download Table 5 data and Python script (ZIP)</a>
+      </div>
     </div>
 
     <div class="methods-grid">
@@ -406,7 +410,7 @@
     <div class="sec-hdr">
       <div>
         <h2>Main Figures 1&ndash;5 (Click Any Figure to Zoom)</h2>
-        <p class="sec-note">High-resolution native figures with full verified legends and direct vector/print PDF downloads.</p>
+        <p class="sec-note">Original high-resolution figures and print PDFs. See the revised preprint for updated legends.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="csv-dl-btn" href="assets/figures/Main_figures_1_to_5__20260912_v6_legend.pdf" target="_blank" rel="noopener">&#x1F4C4; Download Main Figures 1&ndash;5 PDF (4.1 MB)</a>
@@ -435,7 +439,7 @@
         <div class="fig-body">
           <div class="fig-tag">Figure 2 &bull; Human Reference &amp; 3-Species Overlap</div>
           <h3>Human Neuronal Rab Associations &amp; Selected Overlap</h3>
-          <p>Human <code>GSE140393</code> temporal-neocortex NeuN<sup>+</sup> TLE-versus-control effects retaining original source statistics (10/14 motivating Rab genes decreased) alongside saved human, mouse, and rat directional intersections over the common assessed universe (8 shared up, 21 shared down including <code>RAB3A</code>).</p>
+          <p>Human <code>GSE140393</code> temporal-neocortex NeuN<sup>+</sup> TLE-versus-control effects retaining original source statistics (13 of 14 estimates below zero, 10 with adjusted <em>P</em> &lt; 0.05) alongside saved human, mouse, and rat directional intersections over the common assessed universe (8 shared up, 21 shared down including <code>RAB3A</code>).</p>
         </div>
       </article>
 
@@ -535,20 +539,21 @@
 
   <!-- INTERACTIVE DATA EXPLORER -->
   <section id="tables" class="panel">
-    <div class="sec-eyebrow">Frozen Quantitative Tables &bull; Searchable &amp; Sortable</div>
+    <div class="sec-eyebrow">Manuscript tables &bull; Searchable &amp; Sortable</div>
     <div class="sec-hdr">
       <div>
         <h2>Interactive Manuscript Data Explorer</h2>
-        <p class="sec-note">Directly parsed in-browser from the frozen CSV tables&mdash;click any column header to sort or filter across genes, panels, and GEO studies.</p>
+        <p class="sec-note">Select a table, search the rows or click a column heading to sort. Table 5 counts support within the original 29 genes.</p>
       </div>
     </div>
 
     <div class="tabs-bar" id="data-tabs">
-      <button class="tab-btn active" data-tab="rab">Table 2: Rab Probabilities (14)</button>
+      <button class="tab-btn active" data-tab="rab">Table 2 · Rab Probabilities (14)</button>
       <button class="tab-btn" data-tab="shared">3-Species Shared Genes (29)</button>
-      <button class="tab-btn" data-tab="panels">Table 3: Panel Performance (13)</button>
-      <button class="tab-btn" data-tab="studies">Table 1: Study Inventory (21)</button>
-      <button class="tab-btn" data-tab="core">Table 4: External Core Hits (9)</button>
+      <button class="tab-btn" data-tab="panels">Table 3 · Panel Performance (13)</button>
+      <button class="tab-btn" data-tab="studies">Table 1 · Study Inventory (21)</button>
+      <button class="tab-btn" data-tab="core">Table 4 · Core and context genes (9)</button>
+      <button class="tab-btn" data-tab="support">Table 5 · Overlap sensitivity</button>
     </div>
 
     <div class="tbl-toolbar">
@@ -581,8 +586,8 @@
           <p>Complete manuscript-grade MATLAB &amp; Python companion source archive (262 validated source files, 100% SHA-256 manifest, 5/5 Python unit tests, 8/8 bounded MATLAB R2026a tests, and R model adapters).</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a class="btn emerald" href="assets/Seizure_Transcriptomics_Workbench_Preprint_Yorek.pdf" target="_blank" rel="noopener">&#x1F4C4; Read / Download Full Preprint PDF (54 pp)</a>
-          <a class="btn" href="https://drive.google.com/uc?export=download&id=1tjoOVatIW09pSgyDYWGAnPHAUf2SbsX1" target="_blank" rel="noopener">&#x2B07; Download Manuscript Source ZIP (887 KB)</a>
+          <a class="btn emerald" href="assets/Seizure_Transcriptomics_Workbench_Preprint_Yorek.pdf?v=20261210" target="_blank" rel="noopener">&#x1F4C4; Read the revised preprint (PDF, 39 pages)</a>
+          <a class="btn" href="https://drive.google.com/uc?export=download&id=1tjoOVatIW09pSgyDYWGAnPHAUf2SbsX1" target="_blank" rel="noopener">&#x2B07; Download Workbench source code (ZIP, 887 KB)</a>
           <a class="btn" href="https://my-scientific-software.carrd.co" target="_blank" rel="noopener">View All 14 Software Suites on MY-scientific-software &#x2197;</a>
         </div>
       </div>
@@ -613,7 +618,7 @@
   </section>
 
   <footer>
-    <div>&copy; 2026 Matthew S. Yorek, M.S. &bull; University of Virginia Department of Anesthesiology &bull; Frozen Evidence Set (Sept 2026)</div>
+    <div>&copy; 2026 Matthew S. Yorek, M.S. &bull; University of Virginia Department of Anesthesiology &bull; Data frozen September 2026 &bull; Preprint revised 10 December 2026</div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
       <a href="https://my-scientist.carrd.co" target="_blank" rel="noopener">my-scientist.carrd.co</a>
       <a href="https://yorekms.github.io/condensate-pharmacology/" target="_blank" rel="noopener">Condensate Preprints Hub</a>
@@ -695,7 +700,7 @@
   /* Lightbox gallery */
   const GALLERY = [
     { src: 'assets/figures/Figure_1_Study_Design.png', cap: 'Figure 1 — Study motivation and traceable evidence design across 44 source contrasts, 15 GEO accessions, and external Epilepsy19 evaluation.' },
-    { src: 'assets/figures/Figure_2_Human_NeuN_Rab_Overlap.png', cap: 'Figure 2 — Human GSE140393 NeuN+ Rab associations (10/14 decreased) and three-species directional overlap (8 shared up, 21 shared down including RAB3A).' },
+    { src: 'assets/figures/Figure_2_Human_NeuN_Rab_Overlap.png', cap: 'Figure 2 — Human GSE140393 NeuN+ Rab associations (13 negative estimates among 14 genes, 10 with adjusted P < 0.05) and three-species directional overlap (8 shared up, 21 shared down including RAB3A).' },
     { src: 'assets/figures/Figure_3_Endolysosomal_Contexts.png', cap: 'Figure 3 — Four-panel Rab7/endolysosomal mechanistic core (134 unique genes) across 22 sampled human, mouse, and rat seizure contexts.' },
     { src: 'assets/figures/Figure_4_NeuN_Concordance.png', cap: 'Figure 4 — Human GSE140393 NeuN+ vs. mouse GSE153976 NeuN+ (9,868 genes) and NeuN- (9,869 genes) compartment concordance.' },
     { src: 'assets/figures/Figure_5_Rab_Pathway_Forecasts.png', cap: 'Figure 5 — External human neuronal Bayesian forecasting across 14 Rab genes, 27 motivating mechanistic genes, prior sensitivity, and GFAP/VIM/HSPB1 threshold examples.' },
@@ -839,6 +844,16 @@
         { k: 'ReferenceURLs', lbl: 'Primary Links', html: r => linkifyUrls(r.ReferenceURLs) }
       ]
     },
+    support: {
+      csv: 'assets/data/Table_5_overlap_sensitivity.csv',
+      cols: [
+        { k: 'criterion', lbl: 'Support required', fmt: v => v === 'Original lists' ? 'At least one contrast in each rodent species' : v.replace('cohort labels','distinct cohort labels').replace('two series','two GEO series') },
+        { k: 'up', lbl: 'Increased', num: true },
+        { k: 'down', lbl: 'Decreased', num: true },
+        { k: 'total', lbl: 'Total', num: true },
+        { k: 'symbols', lbl: 'Retained genes', fmt: v => v.split(';').join(', ') }
+      ]
+    },
     core: {
       csv: 'assets/data/Table_4_core_and_context_observations.csv',
       cols: [
@@ -912,6 +927,10 @@
       renderTable();
     });
   });
+  document.getElementById('open-support').addEventListener('click', () => {
+    document.getElementById('tbl-search').value = '';
+    document.querySelector('[data-tab="support"]').click();
+  });
   document.getElementById('tbl-search').addEventListener('input', renderTable);
 
   Promise.all([
@@ -920,14 +939,16 @@
     fetch('assets/data/Shared_gene_all_three_down.csv').then(r => r.text()).then(parseCSV),
     fetch('assets/data/Table_3__panel_forecast_performance.csv').then(r => r.text()).then(parseCSV),
     fetch('assets/data/Table_1_extended_source_inventory.csv').then(r => r.text()).then(parseCSV),
-    fetch('assets/data/Table_4_core_and_context_observations.csv').then(r => r.text()).then(parseCSV)
-  ]).then(([rab, up, down, panels, studies, core]) => {
+    fetch('assets/data/Table_4_core_and_context_observations.csv').then(r => r.text()).then(parseCSV),
+    fetch(TAB_CONFIG.support.csv).then(r => r.text()).then(parseCSV)
+  ]).then(([rab, up, down, panels, studies, core, support]) => {
     DATA.rab = rab;
     DATA.shared = up.map(r => Object.assign({}, r, { _dir: 'UP', _support: r.UpSupportingContrastIDs }))
       .concat(down.map(r => Object.assign({}, r, { _dir: 'DOWN', _support: r.DownSupportingContrastIDs })));
     DATA.panels = panels;
     DATA.studies = studies;
     DATA.core = core;
+    DATA.support = support;
     renderRabVisual();
     renderTable();
   }).catch(err => {

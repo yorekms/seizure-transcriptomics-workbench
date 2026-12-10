@@ -1,0 +1,5 @@
+criterion,up,down,total,symbols
+Original lists,8,21,29,C9orf3;SHB;TET3;PREB;CHKA;HR;CARD19;ST6GALNAC4;HLF;SLC6A1;TPRG1L;GPR12;FAIM2;CHN1;RAB3A;NCALD;GPD2;ANKH;NR1D2;TRUB1;ACOT13;CAMK4;SYNPR;MAT2B;TMEM245;SERPINI1;C5orf51;MTURN;CMSS1
+At least two contrasts in each rodent species,0,5,5,HLF;SLC6A1;TPRG1L;GPR12;FAIM2
+At least two cohort labels in each rodent species,0,3,3,HLF;SLC6A1;TPRG1L
+At least two series in each rodent species,0,2,2,HLF;SLC6A1
