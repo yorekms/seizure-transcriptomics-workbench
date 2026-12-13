@@ -1,0 +1,1427 @@
+{
+  "meta": {
+    "running_title": "SEIZURE TRANSCRIPTOMICS WORKBENCH",
+    "title": "Seizure Transcriptomics Workbench: a traceable framework for Rab-associated pathway analysis and neuronal effect forecasting",
+    "author": "Matthew S. Yorek, M.S.",
+    "affiliation": "Department of Anesthesiology, University of Virginia, Charlottesville, VA, USA",
+    "correspondence": "Matthew S. Yorek, M.S. (qeq4cs@virginia.edu; personal: yorekms@gmail.com)",
+    "orcid": "0000-0002-4737-9367",
+    "article_type": "Research article · Revised preprint",
+    "edition": "Typeset Edition with Inline Figures",
+    "date": "10 December 2026",
+    "portal_url": "https://yorekms.github.io/seizure-transcriptomics-workbench/",
+    "github_url": "https://github.com/yorekms/seizure-transcriptomics-workbench",
+    "source_archive_url": "https://drive.google.com/file/d/1tjoOVatIW09pSgyDYWGAnPHAUf2SbsX1/view",
+    "license": "CC BY 4.0"
+  },
+  "abstract": {
+    "background": "We asked how consistently genes involved in Rab-dependent membrane trafficking change expression across seizure models and how well rodent data predict the direction of expression changes in human neurons.",
+    "results": "Seizure Transcriptomics Workbench organized 44 contrasts from 15 Gene Expression Omnibus (GEO) series and a 311-gene atlas. In neuronal nuclei from three surgical temporal lobe epilepsy cases and three autopsy controls, 13 of 14 selected Rab genes had lower expression estimates in cases. Ten met the source threshold of adjusted P < 0.05. Of 8,203 genes assessed in humans, mice and rats, eight met the original criteria for shared increases and 21 for shared decreases. RAB3A and C5orf51 (RIMOC1) both qualified through a single mouse contrast. In a post hoc check requiring support from at least two GEO series in each rodent species, only HLF and SLC6A1 retained support, both for decreases. We evaluated rodent-based forecasts against neuronal estimates from 16 donors in a second human cohort. Of 321 candidates, 226 had both a forecast and an external estimate. With historical priors, forecast and observed signs agreed for 107 of 226 genes (47.3%). The 95% observation-predictive intervals covered 217 of 226 estimates (96.0%). The mean log score improved by 0.0325 natural-log units over the default fitted model. None of the 13 Rab genes measured externally met the adjusted P threshold.",
+    "conclusions": "The overlap depended strongly on which rodent comparisons contributed evidence. RAB3A and RIMOC1 suggest distinct tests of synaptic vesicle release and RAB7A recruitment. Wide intervals covered most external estimates, but the forecasts gave little guidance about the direction of human neuronal expression changes.",
+    "keywords": [
+      "epilepsy",
+      "Rab GTPases",
+      "RAB3A",
+      "RIMOC1",
+      "C5orf51",
+      "endolysosomal trafficking",
+      "transcriptomics",
+      "Bayesian prediction"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "title": "Background",
+      "paragraphs": [
+        "Neurons depend on membrane traffic to maintain receptors, signaling cargo and degradative compartments across long processes. Rab7 regulates late endosomal transport, lysosomal delivery and interactions with autophagic cargo. Its relevance extends beyond transcript abundance: changing cargo location or residence time can alter signaling without a corresponding change in RNA. Rab7 and its effectors therefore provide a mechanistic framework for studying neuronal vulnerability [1, 2].",
+        "We observed seizures and early death in mice carrying a floxed Rab7 allele and the Camk2a-Cre driver (T29-1). These unpublished observations prompted us to ask whether genes involved in endolysosomal trafficking also show altered expression in acquired epilepsies and experimental seizure models. The present study analyzes public transcriptomic data. The mouse phenotype requires separate experimental characterization.",
+        "RAB7 variants associated with Charcot–Marie–Tooth disease type 2B affect axon development, neurite outgrowth and nucleotide regulation. They establish neuronal sensitivity to disturbed Rab7 function, although their mechanisms cannot be equated with conditional deletion or assumed to cause epilepsy [3–5].",
+        "Rab5/Rab7-dependent axonal sorting, altered trophic signaling, TrkA retrieval from Rab7-positive endosomes, autophagic progression and mitochondria–lysosome contacts provide specific experimental links between this system and neuronal physiology. Receptor recycling versus lysosomal targeting can also influence synaptic strength. These findings justify examination of related machinery as a coordinated biological hypothesis, without interpreting differential RNA expression as a direct assay of trafficking or organelle function [6–11].",
+        "The available evidence has limitations that shape the question from the outset. Human neuronal nuclei narrow the cellular compartment, but surgery-versus-autopsy comparisons retain procurement and clinical confounding. Regional tissue combines within-cell regulation with changes in cellular abundance, size, and RNA contribution. The rodent collection is dominated by available chemoconvulsant studies, particularly kainic acid and pilocarpine, with additional stimulation-based evidence. Genetic epilepsy gene panels do not substitute for cohorts that may carry those mutations/modifications. These data chiefly contextualize responses to induced seizures, injury, and epileptogenesis, rather than represent the full spectrum of genetic epilepsies. Human single-nucleus studies further show that neuronal subtype and glial responses require distinct interpretations [12, 13].",
+        "The biological question spans several connected compartments. Early endosomes sort recently internalized receptors; recycling routes return selected cargo to the surface; late endosomes and lysosomes receive material for degradation. Autophagic and phagocytic routes deliver different cargo into overlapping terminal machinery. A change in one part of this system could alter the demands placed on another. However, grouping these processes does not mean that their genes should all change together, nor that an increase necessarily represents improved clearance. For this reason, our hypothesis concerns the organization and functional capacity of membrane traffic, while the present measurements concern RNA associations and changes in the direction of their expression.",
+        "We retained the original Rab panel and pathway genes even when measurements were missing or the estimated effects were uncertain. We also searched for genes with expression changes in the same direction in humans, mice and rats. RAB3A, a regulator of synaptic vesicle fusion [14], illustrates why both approaches matter. We can examine the same gene as a biological candidate, a member of the cross-species overlap and a target of an external forecast. Each comparison answers a different question.",
+        "The intended endpoint was a defensible set of experiments, rather than a catalogue of favorable P values. Membrane trafficking offers potential links between synaptic receptor regulation, neuronal maintenance and tissue responses after seizures. It is therefore useful to ask where transcriptomic evidence converges, where it depends on cellular context, and where current data fail to provide a prediction. These distinctions are especially important when a neuron-targeted genetic perturbation is being compared with chemoconvulsant-induced regional injury. An explicit account of those differences can guide model selection and measurement choices without presuming that all seizure mechanisms are interchangeable.",
+        "We asked four questions. Which Rab genes differ in a human neuronal reference cohort? How do expression estimates vary across rodent models, brain regions and time points? Where do matched genes agree in direction across species and cell populations? Finally, do historical rodent effects improve forecasts in a separate human cohort? Seizure Transcriptomics Workbench records which studies and genes contribute to each comparison, including missing and nonsignificant results. It combines established statistical methods in a reproducible workflow for retrospective evaluation of gene expression effects."
+      ],
+      "subsections": []
+    },
+    {
+      "id": "methods",
+      "title": "Methods",
+      "paragraphs": [],
+      "subsections": [
+        {
+          "id": "sources-populations-and-roles-in-the-analysis",
+          "title": "Sources, populations and roles in the analysis",
+          "paragraphs": [
+            "The curated inventory was frozen on 12 September 2026. It contained 44 contrast bundles from 15 GEO accessions; two additional prior resources brought the inventory to 17 GEO accessions, alongside the Epilepsy19 external resource. Table 1 and Supporting Table 1 record accessions, cohort families, exposed/control groups, biological units, tissue, elapsed time and evidence role. This was availability-based curation, not an exhaustive registered systematic review [15].",
+            "GSE140393 supplied the human NeuN-positive temporal-neocortex reference: three surgical temporal lobe epilepsy (TLE) donors and three autopsy controls. We retained supplied DESeq2 estimates and their uncertainty; the original all-gene testing universe and procurement adjustment were not reconstructed. The study measured sorted nuclear bulk RNA, not independent single nuclei. GSE153976 supplied mouse contralateral hippocampal NeuN-positive and NeuN-negative fractions at 24 h, with three exposed/three sham pools and three exposed/two sham pools, respectively. Fractions shared a cohort. Other rodent inputs included pooled hippocampus and laser-captured dentate material; pooling and technical rehybridization were handled at the source biological-unit level [12, 16, 17].",
+            "The chronic mouse comparison used GSE73878 contralateral day-28 tissue versus contralateral sham tissue, retaining nine exposed and five sham units. It represented a chronic, less directly injured model context, not an unaffected within-animal control. Its comparison with earlier sources does not identify within-animal progression. Seizure-model exposure labels did not uniformly establish spontaneous seizures in every profiled animal. Supplementary Methods detail source eligibility, sample inconsistencies, hemispheres and shared-control constraints [18].",
+            "The contrast inventory included source comparisons used only for contextual inspection, as well as those admitted to training or prior estimation. The additional accessions GSE268679, GSE28674, GSE6388, GSE6773 and GSE71058 are retained in Table 1 with their specific roles. In particular, the GSE6388 resource includes kainate- and nicotine-related expression evidence; its saved contrast identity is preserved in the training records. These resources are cited at accession level where that is the clearest link to the actual measurements. Resource presence in the inventory should not be interpreted as evidence that every sample or contrast entered every result [19–23].",
+            "Eligibility was assessed at several levels. A source needed interpretable groups and a compatible measurement scale. A gene needed an identifiable source feature and an eligible effect; a forecast additionally required a finite, positive model standard error and acceptable orthology. Technical replication did not create additional animals or donors. Sample exclusions, pool definitions and hemisphere assignments followed the source audit rather than the apparent number of expression columns. We did not perform a new power calculation for these fixed public samples. Unavailable metadata and small source groups constrain precision and generalizability, and exclusions were retained for review rather than treated as evidence of no biological response."
+          ]
+        },
+        {
+          "id": "source-statistics-gene-identity-and-displays",
+          "title": "Source statistics, gene identity and displays",
+          "paragraphs": [
+            "Processing routes remained identifiable: 35 continuous-expression bundles used a native MATLAB empirical-Bayes moderated t procedure; one retained author DESeq2 results; two used R limma–voom; five used MATLAB rnaseqde; and one used a splice-feature adapter. The native procedure was not relabeled as an execution of R limma. Standard errors came from the relevant source model, not adjusted P values. Unless identified otherwise, displays used the original source adjusted P < 0.05 without recomputing adjustment over selected genes. Supplementary Methods give transformations, count filtering, normalization, variance moderation and multiplicity families [24–29].",
+            "We used reviewed identifiers and high-confidence one-to-one orthology for cross-species matching [30]. Harmonizing a gene symbol for display did not make it eligible for forecasting. We recorded absent measurements, unavailable estimates and unsupported mappings separately. Ten atlas panels contained 311 unique genes and 441 memberships. Four mechanistic panels contained 134 unique genes. For forecasting, we combined the atlas with the original 14 Rab genes and 11 mapped overlap candidates. After removing duplicates, the list contained 321 candidates. We fixed this list after inspecting earlier results and before rerunning the models (Supplementary Methods S8).",
+            "Heatmaps retained 22 contexts. Trajectories displayed 20 source contrasts on a logarithmic time axis, with guides restricted to compatible source strata and no imputed baseline or repeated-measures interpretation. Marker sizes encoded source adjusted-P categories, not posterior probabilities. Rainforest displays used reconciled source confidence-reference curves and within-display precision, without generating a new pooled effect. Complete heatmaps, trajectories, and rainforest source tables are retained. The eight-gene S3 illustration was outcome-informed and is labeled accordingly [31].",
+            "Matched concordance plotted source log2 fold changes for the same eligible gene or ortholog. Both-up, both-down and opposed categories required both source adjusted P values <0.05. Full eligible backgrounds, core-panel squares and motivating-gene rings remained visible. These categories did not test the difference between two effects. Archived enrichment analyses, including their backgrounds and correction choices, are documented separately and are not substituted for current display or forecast results.",
+            "For native continuous-expression comparisons, the effect was the difference between exposed and control means on the recorded log2 scale. Unlogged processed intensities were transformed when required by the adapter, without imposing an unrecorded normalization step. Gene-specific residual variances were moderated using an across-gene variance prior, stabilizing estimates from small groups. This empirical-Bayes variance borrowing occurs within a source experiment and is distinct from using historical seizure effects as priors in the later forecasting analysis. The source model determines the standard error and degrees of freedom. Where a compatible unadjusted t or Wald statistic supported reconstruction, the recorded identity |effect/statistic| was used; an adjusted P value was never inverted to manufacture a standard error [24].",
+            "Count-based refits required raw nonnegative integer counts, uniquely matched sample metadata and a full-rank design. The R route used edgeR expression filtering, TMM normalization, voom precision weights and limma empirical-Bayes modeling. Mouse NeuN fraction refits included condition and platform. Feature reduction used a deterministic policy involving mapping confidence, available uncertainty, abundance, precision and source row order, rather than selecting whichever probe had the smallest P value. The tested-feature multiplicity family was retained after reduction, so a displayed gene did not acquire a new panel-specific significance value [25, 26, 28, 32, 33].",
+            "For Figure 2 we restricted the comparison to genes assessed in all three species. A rodent species supported an increase or decrease if at least one selected contrast met adjusted P < 0.05 in that direction and none met the threshold in the opposite direction. We required a significant change in the same direction in the human reference. A gene could therefore qualify on the strength of a single comparison in each rodent species. We used the original source adjustments and performed no additional enrichment or overlap-wide significance test."
+          ]
+        },
+        {
+          "id": "how-support-was-counted-across-rodent-studies",
+          "title": "How support was counted across rodent studies",
+          "paragraphs": [
+            "In a post hoc sensitivity analysis, we examined the 29 genes that qualified under the original rule. For each gene, we kept the human result, the set of assessed contrasts and the exclusion of significant opposite effects fixed. We counted supporting contrasts in mice and rats separately. We then required at least two supporting contrasts per species, at least two distinct cohort labels per species, or at least two distinct GEO series per species. These were separate ways of counting the same evidence. Repeated times can come from one cohort, and a single series can contain several cohorts. Different series do not guarantee independent biological samples.",
+            "We used the supporting contrast identifiers and cohort counts in the shared-gene tables, assigned species from the source inventory and counted each GEO accession once per gene and species. We also removed the recorded support from one accession at a time and checked which original members still qualified. This procedure cannot identify genes that might newly qualify if a conflicting study were removed. We did not refit the expression models, recompute adjusted P values or change the forecast inputs.",
+            "The principal trajectory view contains source estimates at their actual elapsed times; additional reference ticks are labels, not extra observations. Sources with the same time are not averaged solely to simplify a figure. Dashed connections are descriptive guides within compatible study/species/context strata. The boxed NeuN-negative column distinguishes a mixed nonneuronal compartment, while the separately boxed day-28 contralateral column marks the intentionally retained chronic context. Heatmap color represents effect magnitude; dots indicate source threshold crossing; gray denotes unavailable evidence. Neither pale color nor absence of a dot establishes equivalence to control. These display conventions also apply to the complete atlases, which retain unique genes beyond the selected illustrations."
+          ]
+        },
+        {
+          "id": "bayesian-effect-forecasting",
+          "title": "Bayesian effect forecasting",
+          "paragraphs": [
+            "For each gene, the model for the source effects was y | β, τ ∼ N(Xβ, V + τ²K), with β ∼ N(m, B) and τ ∼ HalfNormal(0.5). Here y contains observed log2 fold changes for each contrast, X is the design matrix, V contains the source sampling variances (SE²) on its diagonal, and K encodes shared biological cohorts in blocks. The parameter τ describes the standard deviation of effects between cohorts. To represent uncertainty in transferring estimates from bulk rodent tissue to human neuronal nuclei, we specified a target transport standard deviation of 0.5 log2 fold change. The earlier rodent analysis included time and species as moderators. The primary human analysis used only an intercept because comparable elapsed times and an estimable human species coefficient were unavailable. We estimated no time, species or induction-model slopes for this target [34–36].",
+            "Historical mean priors used one contrast per independent source family: GSE213393 contralateral day 14, GSE198498 at 36 h and GSE50079 at day 84. At least two eligible historical cohorts were required. These were heterogeneous bulk/regional contexts, not a common chronic human-neuron population. Eligible all-gene effects and standard errors entered prior estimation without significance filtering. A historical grand-mean posterior was approximated by a normal distribution, with 0.5² added to its variance before export to acknowledge transport uncertainty. Quantitative historical effects were separate from the training likelihood. Published pooled estimates were not added alongside their component datasets [37–39].",
+            "The prior supplies an initial range of plausible effects; the likelihood supplies information from the designated training comparisons. Their combination yields a posterior, from which a new-cohort effect distribution is forecast. Conditional coefficient updating is analytic; uncertainty in τ is integrated by adaptive-resolution Gauss–Legendre quadrature, not Markov chain Monte Carlo. The forecast includes coefficient uncertainty, new-cohort heterogeneity, and a separate target transport SD of 0.5 log2FC. These scales are modeling assumptions. We compared the default N(0, 1²) coefficient prior, the historical prior, and the same historical mean with doubled SD. Full equations, numerical tolerances, covariance checks and eligibility rules appear in Supplementary Methods [40].",
+            "Eight selected rodent contrast families supplied the human-target likelihood, requiring at least three eligible cohorts per gene. Frozen inputs, distributions and engine snapshots precede each scoring operation and retain hashes. Nevertheless, prior project inspection and outcome-informed candidate selection make the evaluation retrospective. A genuinely prospective evaluation would freeze selection, priors, model settings and success criteria before an untouched target was examined.",
+            "For clarity, the regression coefficients describe expression effects, not the occurrence of seizures. In a moderator model, a time coefficient would describe how an exposure-associated log2 fold change changes with a recorded time covariate. It would not estimate an animal's probability of developing epilepsy. The source contexts must support the requested coefficient: a time variable that is inseparable from tissue, species or induction model cannot establish an independent time effect. The current human forecast therefore uses the simpler mean-effect model; the software capacity for meta-regression is not evidence that these moderator relationships were estimated in Figure 5.",
+            "At a fixed heterogeneity value, let S = V + τ²K. The conditional posterior coefficient covariance is C = (B⁻¹ + XᵀS⁻¹X)⁻¹ and its mean is a = C(B⁻¹m + XᵀS⁻¹y). Prior precision and data precision therefore determine how far the training evidence moves the initial expectation. The implementation evaluates these relationships using numerical linear algebra and then averages over uncertainty in τ. Quadrature spans τ from 0 to 5 with 129, 257, 513 and 1,025 nodes, requiring stable first and second moments within 10⁻⁶ and negligible boundary mass at the specified 10⁻⁷ tolerance. Failed numerical checks produce an exclusion record. The minimum cohort count is max(3, p + 2), where p includes the intercept; it is an eligibility safeguard, not a guarantee of adequate statistical power [40–42].",
+            "The same cohort identity matters twice: it prevents shared material from being called independent evidence, and it specifies dependence if multiple contrasts are modeled together. Within-cohort sampling covariance must be supplied or justified, including a reviewed zero when appropriate. The expanded mean-effect analysis uses one row per gene and cohort, so its sampling covariance is diagonal. The saved eight training contrasts span rat and mouse contexts, but the number contributing to an individual gene varies. Strict mapping excluded RAB7A from the primary forecast because the preserved candidate mappings carried confidence 0 and MapUsable = 0. No symbol-only rescue was introduced after seeing the results.",
+            "Historical prior estimation and human-target transport address different uncertainties. The former includes uncertainty in an estimated historical average and an additional SD allowance of 0.5 log2FC; the latter adds another 0.5 log2FC when forecasting into the target setting. Doubling historical-prior SD multiplies that prior variance by four, while leaving the target transport assumption identifiable. These choices intentionally avoid treating a bulk rodent mean as a precise human neuronal expectation. They are sensitivity assumptions, not quantities learned from an unlimited set of comparable human experiments. They should be reviewed together with between-cohort heterogeneity before narrower predictions are considered defensible."
+          ]
+        },
+        {
+          "id": "external-observations-and-evaluation",
+          "title": "External observations and evaluation",
+          "paragraphs": [
+            "Epilepsy19 author-filtered UMI matrices were aggregated by donor and neuronal class, preserving the authors’ exclusions. The primary pan-neuronal comparison contained 97,066 nuclei from eight TLE and eight control donors; the inferential sample size was 16. TMM normalization, voom weighting and limma modeling adjusted condition, sequencing protocol and sex. Benjamini–Hochberg adjustment covered all 23,039 eligible pan-neuronal genes. Excitatory and inhibitory analyses were related secondary subsets. Procurement, clinical and neuronal-subtype composition differences remained possible [13, 25, 26, 28, 32, 43, 44].",
+            "Scoring added the external estimate’s SE² to each latent predictive component and evaluated log predictive density, interval coverage and point-sign agreement. Log-score gain versus a fixed broad zero-centered baseline assessed overall predictive concentration and fit; historical-minus-default gain isolated the incremental contribution of historical priors. A 0.90 direction-probability threshold described forecast confidence, not significance or probability of epilepsy. Panel metrics summarized separately fitted genes, with overlapping membership and no joint pathway predictor [45].",
+            "The manuscript package retains software snapshots, input tables, tested-gene universes, exclusions, coefficient settings and source-to-figure links. No new human or animal specimens were collected for this secondary analysis. Original sampling approvals belong to the source studies; the motivating mouse observations require separate experimental reporting before inclusion as formal phenotype results.",
+            "Direction probability integrates the forecast distribution on either side of zero. We also retained probabilities of effects beyond the configured practical difference of 0.2 log2FC; this is a modeling threshold and does not establish a universal biological minimum. A central 95% latent-effect predictive interval includes uncertainty about a new cohort's underlying effect. The observation-predictive interval additionally includes the external estimate sampling uncertainty and is the interval used for coverage scoring. These are different from a source confidence interval. The threshold of 0.90 was preserved for consistency with the existing figures, while the extended tables report continuous direction probabilities.",
+            "No multigene classifier or joint pathway score was fitted. Each gene has its own forecast; panel performance summarizes the eligible members and therefore changes with measured-gene coverage. Overlapping panels and related neuronal-class analyses are not independent replications. The external sample size is the number of donors, not the number of nuclei. We report directional agreement, predictive density and interval coverage together because each answers a different question: whether the point estimates point the same way, whether the observed estimate received plausible probability density, and whether uncertainty intervals encompass it. A model can cover an observation with a broad interval yet offer little directional guidance [43–45].",
+            "The source models and frozen forecasts remain as originally fitted. The additional sensitivity analysis recounts support in the published gene lists. It does not estimate new expression effects."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Results",
+      "paragraphs": [],
+      "subsections": [
+        {
+          "id": "human-neuronal-rab-associations-and-cross-species-context",
+          "title": "Human neuronal Rab associations and cross-species context",
+          "paragraphs": [
+            "Among 12,864 eligible human reference rows, 1,643 crossed source adjusted P < 0.05, including 660 increases and 983 decreases. Thirteen of the 14 selected Rab genes had negative log2 fold changes. Ten met the adjusted P threshold: RAB1A, RAB2A, RAB3A, RAB5A, RAB5B, RAB5C, RAB7A, RAB11A, RAB14 and RAB21. RAB7A log2FC was −1.47 (adjusted P = 0.00724); RAB3A, RAB14 and RAB21 were −1.85, −1.42 and −1.34, respectively (Fig. 2; Table 2). All cases came from surgery and all controls from autopsy, so this comparison cannot separate diagnosis from tissue procurement.",
+            "Across 8,203 genes assessed in all three species, eight met the criteria for shared increases and 21 for shared decreases. The comparison used the human reference and 26 selected rodent contrasts. A single qualifying contrast in each rodent species was sufficient if no selected contrast in that species met the threshold in the opposite direction. The mouse–rat totals of 342 increases and 263 decreases include the genes shared with humans (Fig. 2).",
+            "The eight all-three increases were C9orf3, SHB, TET3, PREB, CHKA, HR, CARD19 and ST6GALNAC4, using the retained source symbols. The 21 all-three decreases were HLF, SLC6A1, TPRG1L, GPR12, FAIM2, CHN1, RAB3A, NCALD, GPD2, ANKH, NR1D2, TRUB1, ACOT13, CAMK4, SYNPR, MAT2B, TMEM245, SERPINI1, C5orf51, MTURN and CMSS1. We retain the symbols used in the original tables. C5orf51 corresponds to the current human symbol RIMOC1 (ENSG00000205765) [77]."
+          ]
+        },
+        {
+          "id": "how-the-overlap-changed-with-the-support-requirement",
+          "title": "How the overlap changed with the support requirement",
+          "paragraphs": [
+            "Sixteen of the 29 genes had exactly one supporting contrast in mice and one in rats. Five genes met the requirement for two supporting contrasts in each species, three met the two-cohort-label requirement and two met the two-series requirement (Table 5). All retained genes had lower expression in the human reference. HLF and SLC6A1 met all three stricter criteria. Their human reference estimates were −1.26 and −2.12 log2FC, respectively.",
+            "Support was concentrated in two GEO series. When we set aside the contributions from mouse GSE122228, nine of the original 29 genes retained support under the original rule. Setting aside rat GSE47752 separately left ten. The 8 h comparison in GSE122228 supported 19 of the 21 shared decreases. The day 1 Wadman comparison in GSE47752 supported 12. Eleven genes, including RAB3A and C5orf51, appeared in both comparisons.",
+            "RAB3A had a human reference estimate of −1.85 log2FC (adjusted P = 0.00551). One of six assessed mouse contrasts and three of 16 rat contrasts supported a decrease. The rat evidence came from GSE1834 at 24 h and the Dingledine and Wadman comparisons in GSE47752 at day 1. C5orf51 had a human estimate of −1.21 log2FC (adjusted P = 0.0408). Its only qualifying contrasts were GSE122228 at 8 h in mice (one of six assessed) and the Wadman comparison at day 1 in rats (one of eight assessed). Neither gene met the two-contrast requirement in both species."
+          ]
+        },
+        {
+          "id": "mechanistic-core-expression-varied-across-sampled-contexts",
+          "title": "Mechanistic-core expression varied across sampled contexts",
+          "paragraphs": [
+            "Of the 134 core genes, mouse threshold counts were 12/112 assessed at 8 h, 2/126 in NeuN-positive and 1/127 in NeuN-negative fractions at 24 h, 24/114 ipsilaterally at 7 d, and 11/112 at 14 d. No core gene among 114 assessed crossed the threshold contralaterally at 28 d; 20 were unavailable (Fig. 3). LAMP2 estimates were +0.43 at 8 h, +1.10 ipsilaterally at 7 d, +0.46 at 14 d and +0.19 contralaterally at 28 d, with adjusted P values 0.0176, 0.0148, 0.0749 and 0.734. CTSB increased at 7 d (+1.19; 0.00444) but had an uncertain day-28 estimate (+0.19; 0.807). These different source contexts do not establish normalization over time.",
+            "Rat day-1 core hit counts differed across Dingledine pilocarpine, Wadman kainate and Wasterlain stimulation contexts: 13/120, 17/120 and 0/120, respectively. Earlier platforms measured only 49 core genes. Coverage and precision therefore constrain comparisons of raw hit counts. Full gene-level evidence remains available in the extended atlases, including genes with little source evidence.",
+            "Human–mouse NeuN-positive matching yielded 9,868 eligible genes, with 11 both-up, six both-down and 22 opposed jointly significant effects. Human versus mouse NeuN-negative matching yielded 9,869 genes, with six both-up, one both-down and ten opposed effects (Fig. 4). None of the 18 available motivating genes were significant in both sources. ATP6V1A and MCOLN1 crossed the human threshold, but none of these 18 crossed the mouse threshold.",
+            "The selected supplementary combination links rainforest and time-course evidence for LAMP2, FCGR2B, CYBA, CTSB, HSPA1B, JUNB, SERPINA3N and IFITM3. LAMP2 retains the motivating lysosomal context, whereas the other examples were selected from observed cross-species evidence. The rainforest and trajectory selections contain different contrast sets and are therefore complementary views rather than interchangeable summaries. The combined panels should not be used to infer a pooled significance. Complete unselected heatmaps, 311-gene trajectories and retained rainforest pages provide the necessary denominator for these illustrations.",
+            "Concordance also changed with the cellular comparison. In the human–mouse NeuN-positive display, the 22 opposed jointly significant genes outnumbered either same-direction category separately. The 17 same-direction genes were therefore a small subset of the 9,868 eligible pairs. In the human–mouse NeuN-negative comparison, only seven genes were jointly significant in the same direction. These descriptive counts do not establish that one fraction is more faithful to human disease: tissue region, chronicity, species, group size and procurement all differ. The mouse fraction comparison additionally involves shared source animals or pools and is not an independent validation cohort."
+          ]
+        },
+        {
+          "id": "how-well-did-rodent-effects-forecast-human-neuronal-expression",
+          "title": "How well did rodent effects forecast human neuronal expression?",
+          "paragraphs": [
+            "Of 321 candidate genes, 235 had eligible forecasts and 285 had external estimates. Both were available for 226 genes. With historical priors, forecast and observed signs agreed for 107 of 226 genes (47.3%). The 95% observation-predictive intervals covered 217 of 226 estimates (96.0%). These broad intervals often included effects in both directions. Mean log-score gain was +0.250 natural-log units relative to a fixed, broad baseline and +0.0325 relative to the default fitted model (Fig. 5 and Table 3). The second comparison isolates the incremental contribution of historical priors.",
+            "Among 134 core genes, 94 had forecasts, 119 observations and 87 both; 46/87 point signs agreed. SNAP29, ARL8B, ATG16L1, SCARB2, MAN2B1 and TFRC crossed the external adjusted-P threshold. No core gene reached the 0.90 forecast-direction threshold. For the four core panels, historical gains over the fixed baseline ranged from +0.282 to +0.417; increments over the default fitted model were only about +0.0023 to +0.0056.",
+            "Of the 14 Rab genes, 13 had eligible forecasts and 13 had external estimates. Strict orthology criteria excluded RAB7A from forecasting, and RAB5C lacked an external estimate. Ten of the 13 measured Rab genes had negative estimates in Epilepsy19. None met the external adjusted P < 0.05 threshold. For the 12 genes with both measurements, forecast and observed signs agreed in seven cases. No Rab forecast reached a direction probability of 0.90. The historical model gained 0.484 natural-log units over the fixed baseline and 0.00338 over the default fitted model.",
+            "The default and historical models each assigned more than 0.90 probability to increases in GFAP and VIM (Fig. 5D). Both external estimates were positive. VIM met the external threshold (+2.01 log2FC, adjusted P = 0.0447), whereas GFAP did not (+1.82 log2FC, adjusted P = 0.0889). HSPB1 exceeded the forecast threshold only when the historical prior standard deviation was doubled.",
+            "The Epilepsy19 estimates summarize RNA from nuclei classified as neuronal and aggregated by donor. These measurements alone cannot distinguish expression within neurons from differences in the nuclei sampled or contributions from ambient RNA.",
+            "We compared three prior specifications for ten context genes (C3, GFAP, GRIA2, GRN, PTGS2, SCN8A, SLC6A1, SPP1, STAT3 and VIM). Under both the default and historical priors, the 95% observation-predictive intervals covered nine of ten external estimates (Supplementary Fig. S5). The historical prior increased the mean log score by 0.024 natural-log units relative to the default model. Gains included +0.16 for PTGS2, +0.04 for SPP1 and +0.03 for STAT3. PTGS2 had the largest gain even though its historical forecast mean was positive and its external estimate was negative. The model assigned greater predictive density to the measured value while still favoring the opposite direction."
+          ]
+        },
+        {
+          "id": "continuous-rab-forecasts-and-external-observations",
+          "title": "Continuous Rab forecasts and external observations",
+          "paragraphs": [
+            "Figure 5A highlights six of the ten Rab genes with negative external estimates. The model gave them different probabilities of a decrease. With historical priors, the probability of a decrease was 0.683 for RAB3A, 0.560 for RAB5B and 0.563 for RAB14. Their observed effects were −1.08, −0.68 and −1.09 log2FC, respectively, with adjusted P values 0.217, 0.152 and 0.0964. For RAB4A, RAB5A and RAB21, probabilities of a decrease were 0.502, 0.494 and 0.460, respectively. Their observed effects were −0.64, −0.40 and −0.67, with adjusted P values 0.0855, 0.0872 and 0.101. Thus similar-looking negative external observations correspond to modest downward forecast support for some genes and essentially unresolved direction for others (Fig. 5A; Table 2).",
+            "All six historical latent-effect 95% predictive intervals crossed zero. For example, RAB3A had a forecast mean of −0.32 and an interval of approximately −1.66 to +1.03; RAB14 had a mean of −0.08 and an interval of −1.11 to +0.94. RAB21's slightly positive forecast mean, +0.06, accompanied a negative external estimate. The historical-minus-default log-score differences for these six genes ranged from about −0.012 to +0.022. The historical inputs therefore made little incremental difference to their predictions, even where the external point estimate was biologically interesting.",
+            "Among the six externally significant core genes, observed effects were +1.10 for SNAP29, −1.03 for ARL8B, −0.89 for ATG16L1, −0.77 for SCARB2, +1.17 for MAN2B1 and −0.59 for TFRC. Source-adjusted P values ranged from 0.0309 to 0.0414. ATG16L1 had no eligible forecast. Historical probabilities favoring the observed direction were approximately 0.595 for SNAP29, 0.519 for ARL8B, 0.332 for SCARB2, 0.514 for MAN2B1 and 0.567 for TFRC. SCARB2 therefore illustrates an external association opposite to the forecast's weakly favored direction. These observations support attention to the core machinery, but do not form a set of successful high-confidence forecasts (Table 4).",
+            "The historical probability of an increase was higher for GFAP (0.968) than for VIM (0.907), although only VIM met both thresholds among the three context genes in Table 4. For HSPB1 the historical probability was 0.826 and the external estimate was −0.07 log2FC (adjusted P = 0.937). Its sensitivity to prior choice illustrates why the full set of forecasts matters."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discussion",
+      "title": "Discussion",
+      "paragraphs": [],
+      "subsections": [
+        {
+          "id": "what-the-human-comparisons-establish",
+          "title": "What the human comparisons establish",
+          "paragraphs": [
+            "The human reference identified a group of Rab genes with lower expression in temporal lobe epilepsy. The strength of that finding depended on the comparison. Ten of 14 Rab genes met the adjusted P threshold in the reference, where tissue procurement differed between cases and controls. In Epilepsy19, ten of the 13 measured Rab genes had negative estimates, yet none met the same threshold. The cohorts also differed in how neurons were sampled and summarized. Agreement in the sign of an estimate provides less evidence than a precise estimate in a second cohort.",
+            "The biological question that motivated the work concerns what happens to cargo in a neuron when Rab7 function changes. Endosomal sorting, lysosomal delivery and organelle contacts depend on protein localization and activity [2, 6, 9, 10]. A change in transcript abundance may leave those processes intact. Conversely, a defect in nucleotide cycling or cargo retrieval can alter neuronal function without a change in total RNA [5, 8, 11]. Two genes in the overlap suggest experiments that can separate these possibilities."
+          ]
+        },
+        {
+          "id": "rab3a-and-synaptic-responses-during-repeated-activity",
+          "title": "RAB3A and synaptic responses during repeated activity",
+          "paragraphs": [
+            "RAB3A provides three observations that point in the same direction with different degrees of certainty. The reference estimate was −1.85 log2FC. The rodent-based model assigned a probability of 0.683 to a decrease, with a 95% latent-effect predictive interval of −1.66 to +1.03 log2FC. The external estimate was −1.08 log2FC (adjusted P = 0.217). A comparison confined to the signs would count this as a match. The interval shows that the model also allowed a substantial increase. Moreover, the cross-species designation depended on a single mouse contrast. These observations support a targeted physiological question while leaving the direction of any change in synaptic transmission open.",
+            "Studies of Rab3a-deficient mice suggest which measurement would be informative. Most basal synaptic measures in hippocampal CA1 were similar to controls, but brief trains of stimuli produced greater synaptic depression [74]. A subsequent study found altered calcium-triggered fusion with a preserved readily releasable vesicle pool [14]. An isolated evoked response could therefore miss an effect that appears during repeated activity.",
+            "The consequences for seizures may also depend on the circuit. In mice lacking synapsin II, deleting Rab3a suppressed the seizure phenotype [75]. In CA1 slices from that model, reduced responsiveness of glutamatergic synapses offset deficient inhibition [76]. This result raises a competing explanation for the lower RAB3A RNA estimate. Reduced presynaptic output could partly compensate for existing hyperexcitability. A reduction concentrated at inhibitory terminals could instead favor excitation. The current RNA data cannot distinguish those possibilities, and partial changes in transcript abundance may have different consequences from gene deletion.",
+            "A test in the Rab7 model would compare Rab3A protein at identified excitatory and inhibitory terminals with the first response, depression during a stimulus train and recovery after the train in the corresponding pathways. Recordings before the first electrographic seizure and after onset would distinguish early differences from changes that emerge with seizure activity. A selective loss of sustained excitation with preserved inhibition would be consistent with compensation. Preferential loss of inhibitory transmission would favor the opposite interpretation. Preserved terminal protein and normal train responses despite lower RNA would weaken both explanations."
+          ]
+        },
+        {
+          "id": "c5orf51-and-rab7a-recruitment-to-damaged-mitochondria",
+          "title": "C5orf51 and RAB7A recruitment to damaged mitochondria",
+          "paragraphs": [
+            "C5orf51, now designated RIMOC1 [77], offers a more direct link to the original Rab7 question. In a cellular model of mitophagy, Yan and colleagues found that C5orf51 interacted with MON1 and CCZ1. Loss of C5orf51 impaired recruitment of RAB7A to depolarized mitochondria and promoted degradation of RAB7A [68]. This work identifies two separable measurements in neurons. How much RAB7A protein is available, and what fraction reaches damaged mitochondria?",
+            "The RNA evidence is narrow. The only supporting rodent comparisons for C5orf51 were an 8 h bulk mouse hippocampal sample comparison and a day 1 comparison of laser-captured rat dentate granule cells [57, 58, 62]. Those same two contrasts supported 11 of the 21 shared decreases. Their recurrence for both C5orf51 and RAB3A therefore provides little evidence for a specific connection between the genes. The overlap records group differences, and it cannot establish that the transcripts change together within individual neurons.",
+            "We would test the recruitment hypothesis first in neurons that retain RAB7A. Complete Rab7 deletion would remove the protein whose recruitment we need to measure. After reducing RIMOC1 and then restoring its expression in a rescue condition, we would compare total RAB7A, the fraction recruited to damaged mitochondria and mitophagic flux under matched mitochondrial stress. Reduced recruitment at comparable total RAB7A, followed by recovery after rescue, would support a localization defect. If mitochondrial RAB7A fell in proportion to total protein, altered stability would be the more direct explanation. Preserved recruitment and flux after confirmed RIMOC1 depletion would weaken the proposed mechanism in these neurons."
+          ]
+        },
+        {
+          "id": "which-expression-changes-recur-across-studies",
+          "title": "Which expression changes recur across studies?",
+          "paragraphs": [
+            "HLF and SLC6A1 had the broadest support under the criteria examined here. Each qualified in at least two GEO series per rodent species. In contrast, both qualifying rat cohorts for TPRG1L belonged to GSE47752. For GPR12, two supporting rat time points came from a single cohort. The distinction matters because repeated measurements of a response in one study and its recurrence across studies answer different questions.",
+            "SLC6A1 provides a useful comparison with the Rab candidates. Pathogenic variants in this GABA transporter gene can cause epilepsy with myoclonic-atonic seizures [46]. The observed RNA decrease in acquired disease cannot establish the functional consequences of a pathogenic variant. HLF warrants follow-up on the strength of its recurrence alone. For RAB3A and RIMOC1, the reason to pursue experiments comes primarily from the specific functions that can be tested.",
+            "The stricter criteria also favor genes measured in more studies. Missing probes, uncertain mapping and sparse coverage can limit the number of opportunities for a gene to qualify. The retained counts describe the breadth of support in the available tables. They give neither a ranking of biological importance nor an estimate of the false discovery rate of the overlap."
+          ]
+        },
+        {
+          "id": "distinct-trafficking-questions-for-rab4-rab5-rab14-and-rab21",
+          "title": "Distinct trafficking questions for Rab4, Rab5, Rab14 and Rab21",
+          "paragraphs": [
+            "RAB4A and RAB5A deserve discussion even though the current forecasts do not favor a direction. Rab5 activation is required for activity-dependent removal of synaptic AMPA receptors during hippocampal long-term depression. Rab4-associated machinery also participates in neuronal recycling-endosome organization: GRASP-1 coordinates endosomal maturation and receptor recycling in dendrites. These experiments link early endocytosis and recycling to synaptic receptor availability, complementing the Rab7-dependent sorting-versus-degradation question. They provide biological reasons to measure receptor localization and trafficking flux when RNA forecasts are uncertain. They do not demonstrate that the observed RAB4A or RAB5A decreases caused seizures [47, 48].",
+            "RAB14 and RAB21 add cargo-selection and recycling hypotheses, but their direct seizure relevance is less established by the studies cited here. Rab14 and its exchange factor FAM116 regulate an endocytic recycling route involved in ADAM protease trafficking and cell-junction stability in migrating cells. Rab21 regulates β1-integrin traffic and adhesion in experimental cell systems. These are functional trafficking studies, not epilepsy experiments. Extrapolating their results to neuronal receptor residence, adhesion or interactions with surrounding cells is a testable hypothesis. The negative external RNA estimates justify retaining these candidates, while the modest or unresolved forecast probabilities prevent them being called successful predictions [49, 50].",
+            "The size of an external estimate alone gives little indication of how well the model anticipated it. RAB14 and RAB3A had almost identical external estimates, yet the respective probabilities of a decrease were 0.563 and 0.683. For RAB4A and RAB5A the probabilities were close to one half. These distinctions matter when choosing a comparator for an experiment on release or receptor recycling."
+          ]
+        },
+        {
+          "id": "how-tissue-composition-affects-interpretation",
+          "title": "How tissue composition affects interpretation",
+          "paragraphs": [
+            "The tissue sampled changes what a fold change can tell us. Regional RNA reflects both expression within cells and the relative abundance of the cells contributing RNA. Neuron-enriched samples narrow the range of cell types, although the mix of neuronal subtypes can still vary. Studies of human temporal lobe epilepsy show distinct expression patterns across glial populations and neuronal subtypes [12, 13].",
+            "Experimental studies illustrate why cell composition merits attention. The regional distribution and timing of neuronal injury differ after pilocarpine and kainate exposure [72]. Studies of status epilepticus have also documented monocyte infiltration and activation of inflammatory pathways [69, 70]. In a separate hippocampal slice model, depletion of resting microglia increased vulnerability to excitotoxic injury [71]. These observations suggest several ways in which cellular responses could shape a regional expression profile. We did not estimate the contribution of each process in the source cohorts.",
+            "The direction of a comparison also depends on the reference. For RAB3A and RAB14, the external neuronal estimates (−1.08 and −1.09 log2FC) were closer to zero than the corresponding human reference estimates (−1.85 and −1.42). Both external estimates were more negative than the rodent-based forecast means (−0.32 and −0.08). These comparisons give no basis for attributing the differences to a single process such as neuronal loss or dilution by other cell types.",
+            "Aggregating nuclei by donor accounts for the dependence of measurements from the same individual [43, 44]. It leaves other sources of variation unresolved. The NeuN-negative fraction contains multiple cell types. The neuronal aggregate can vary with subtype representation, and the human reference confounds diagnosis with surgical versus autopsy procurement."
+          ]
+        },
+        {
+          "id": "external-associations-suggest-tests-of-lysosomal-function",
+          "title": "External associations suggest tests of lysosomal function",
+          "paragraphs": [
+            "SCARB2 offers particularly direct disease relevance because deficiency of its encoded lysosomal membrane protein LIMP-2 causes action myoclonus–renal failure syndrome. Its external neuronal decrease therefore connects a predefined lysosomal panel to a protein already implicated in myoclonus epilepsy. However, an expression difference in TLE is not equivalent to biallelic loss of function. The weakly positive forecast for SCARB2 was opposite to the observed decrease, so the genetic argument and the external association support follow-up independently of forecasting success. This distinction strengthens a precise rationale for investigation rather than a claim of successful validation [51].",
+            "SNAP29 supplies a complementary membrane-fusion question. A pathogenic SNAP29 mutation causes the neurocutaneous CEDNIK syndrome, and mechanistic studies place SNAP29 in the syntaxin-17-associated machinery for autophagosome fusion with endosomes or lysosomes. Its observed increase could therefore motivate direct tests of fusion machinery and autophagic completion. Increased transcript abundance might represent compensation, altered cell state or increased demand; it does not show increased flux. The modest probability favoring an increase is consistent with limited predictive resolution. Both the human disease evidence and the fusion mechanism justify studying the protein while keeping the sign and success claims conditional [52, 53].",
+            "ARL8B, ATG16L1, MAN2B1 and TFRC broaden the externally associated panel across lysosomal trafficking, autophagy-related machinery, lysosomal enzyme function and receptor-mediated iron handling [54]. The immediate empirical result is their RNA association and membership in the predefined panels. It is not evidence that all four share a causal seizure mechanism. ATG16L1 is especially useful as a coverage example: an externally measurable association exists even though the training data did not yield an eligible forecast. This argues for distinguishing model coverage from biological priority when choosing candidates for subsequent protein or functional assays.",
+            "The pattern contains both increases and decreases and spans several processes. A single label such as “lysosomal activation” would conceal that diversity. A more defensible interpretation is that components of trafficking and degradative machinery are associated with the external neuronal context, while their coordination and functional consequences remain unresolved. Tests of lysosomal acidity, cargo delivery, autophagic flux and receptor turnover can discriminate among impaired function, compensation and altered demand. The transcript data help nominate what to measure; they do not substitute for those measurements."
+          ]
+        },
+        {
+          "id": "timing-and-model-selection",
+          "title": "Timing and model selection",
+          "paragraphs": [
+            "The intentionally retained day-28 contralateral comparison broadens the analysis beyond the directly injected hemisphere. Its low threshold count is compatible with smaller effects, limited precision or a different cellular response in surviving animals. It does not establish an unaffected hemisphere, absence of inflammation or recovery to control. Earlier and later points also differ in source, hemisphere and study design. A claim about chronic progression requires a design that separates those variables and records seizure burden.",
+            "The accessible rodent evidence is chemoconvulsant-heavy. It is therefore most directly informative about responses around induced seizures and their consequences, with stimulation-based studies offering an additional context. Repeated induction mechanisms and related source families limit the range of disease mechanisms represented. The genetic epilepsy and lysosomal-disease panels ensure that relevant genes remain visible, but do not constitute testing in genetic epilepsy models. A valuable next evaluation would use an untouched genetic epilepsy cohort, ideally with cell-resolved measurements and timed electrographic phenotyping. Public data availability constrained the present sample of biology; it should not be mistaken for evidence that the underrepresented models are less relevant.",
+            "GFAP and VIM help interpret this cellular problem. Their associations in the forecast panel concern transcripts encoding intermediate-filament proteins commonly considered in reactive tissue responses. The literature on human TLE already demonstrates that glial pathology involves expression programs that differ from neuronal programs. GFAP is also a causal disease protein in Alexander disease, emphasizing that astrocyte structural biology can be consequential. That genetic example does not imply that an acquired GFAP increase in this analysis has the same mechanism or that suppressing it would be beneficial [12, 55].",
+            "VIM met both thresholds, but the cellular source of its signal remains unresolved. Experiments in injured peripheral nerve implicated vimentin in the transport of activated kinases [73]. That finding suggests a possible injury response without establishing that cortical neurons account for the VIM increase in Epilepsy19. A direct test would localize VIM and GFAP transcripts in tissue and assess the sensitivity of donor-level estimates to neuronal subtype composition, doublets and ambient RNA. These analyses would help distinguish a neuronal response from contributions by other cells."
+          ]
+        },
+        {
+          "id": "what-the-forecasts-tell-us-about-transfer",
+          "title": "What the forecasts tell us about transfer",
+          "paragraphs": [
+            "A forecast can cover an observation while giving little guidance about its sign. Across 226 genes, 217 external estimates fell inside their 95% observation-predictive intervals. Only 107 agreed in sign with the forecast mean. Broad intervals and the inclusion of external sampling uncertainty both contribute to coverage. For the Rab panel the mean gain from historical priors was only 0.00338 natural-log units over the default fitted model despite a gain of 0.484 over the broad fixed baseline.",
+            "The historical priors were deliberately broad because bulk/regional effects were being transported to human neuronal observations. A stronger prior would not become more defensible merely by producing narrower or more favorable forecasts. Prior construction should match the coefficient, biological context and independent evidence available. The full prior and target transport scales, default comparison and doubled-SD sensitivity remain inspectable. These choices are open to statistical review, including sensitivity to heterogeneity assumptions and the normal approximation used for source estimates [34, 35, 40, 45].",
+            "Although the software separates freezing from scoring, these evaluations are retrospective: target-related information had already been inspected during project development. Future prospective use would nominate the gene panels, choose source roles and scales, freeze the model and specify success criteria before examining a new target. Outcomes should include calibration, discrimination of effect direction, uncertainty and performance relative to a meaningful comparator. Genetic-model and neuronal-subtype targets would test generalization beyond the currently favored data sources. The present human-target branch did not fit moderator slopes, and no sample-level seizure classifier was evaluated.",
+            "A probability of a decrease refers to the direction of an expression effect in another cohort. It does not measure the probability that a gene causes epilepsy. Likewise, the adjusted P value for the external observation concerns the source testing family. Reporting these quantities alongside the estimated effect and its uncertainty lets readers assess the prediction and the observation separately.",
+            "The 0.90 threshold identifies forecasts that strongly favor one direction. It does not set a minimum probability for choosing a biological experiment. For example, the Rab3A experiments above address a specific physiological prediction even though the transcript forecast fell below that threshold. Applying the original rule consistently keeps biological interest from changing the definition of forecast success after the results are known.",
+            "The distinction between posterior uncertainty about an average and predictive uncertainty about another cohort is also central. Additional consistent studies could make an average more precise while substantial heterogeneity still limits transfer to a new human neuronal setting. The wide intervals here partly reflect that deliberate transport allowance. Removing it would produce more assertive numbers without necessarily producing more reliable forecasts. The small historical-versus-default gains suggest that better matched evidence, rather than simply stronger priors, may be the most productive route to improved transfer.",
+            "The immediate-early response panel illustrates the distinction between scoring measures (Table 3). Historical priors improved the mean log score by 0.229 natural-log units relative to the default fitted model. Yet the historical model scored 0.454 units below the fixed broad baseline and matched the observed direction in only two of 27 genes. A gain over one fitted model can coexist with weak directional agreement and lower predictive density than a broad baseline."
+          ]
+        },
+        {
+          "id": "how-to-distinguish-early-changes-from-seizure-responses",
+          "title": "How to distinguish early changes from seizure responses",
+          "paragraphs": [
+            "A prospective study could use continuous electrographic monitoring to classify seizure history and compare age-matched groups with confirmed genotype and recombination. The primary measurements would be terminal Rab3A abundance and synaptic responses in defined pathways, alongside measurements of RIMOC1 and RAB7A localization in cells retaining RAB7A. A difference that precedes recorded seizures would justify a perturbation and rescue experiment. A difference confined to animals with prior seizures would shift attention toward activity-dependent responses. Timing alone cannot establish causality.",
+            "The same separation applies to future forecasts. An independent cohort should be selected before evaluating outcomes, and the source studies, gene set, priors and scoring rules should be fixed in advance. The workbench preserves the contribution of each source so that future tests can distinguish failure of a forecast from absence of an eligible measurement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conclusions",
+      "title": "Conclusions",
+      "paragraphs": [
+        "The original overlap identified 29 genes. Only HLF and SLC6A1 had supporting decreases in at least two GEO series per rodent species. RAB3A and RIMOC1 depended on a single mouse comparison and suggest different experiments. For RAB3A, the question is whether repeated activity reveals a change in the balance of excitatory and inhibitory release. For RIMOC1, it is whether RAB7A abundance or recruitment limits the clearance of damaged mitochondria. The retrospective expression forecasts agreed in direction for 107 of 226 genes. Their limited transfer makes direct physiological and cell-biological measurements essential to testing these hypotheses."
+      ],
+      "subsections": []
+    },
+    {
+      "id": "list-of-abbreviations",
+      "title": "List of abbreviations",
+      "paragraphs": [
+        "TLE, temporal lobe epilepsy; DGE, differential gene expression; GEO, Gene Expression Omnibus; UMI, unique molecular identifier; TMM, trimmed mean of M values; SE, standard error; SD, standard deviation; CI, confidence interval."
+      ],
+      "subsections": []
+    },
+    {
+      "id": "declarations",
+      "title": "Declarations",
+      "paragraphs": [],
+      "subsections": [
+        {
+          "id": "ethics-approval-and-consent-to-participate",
+          "title": "Ethics approval and consent to participate",
+          "paragraphs": [
+            "This secondary analysis used public transcriptomic data. No new human or animal specimens were collected. The original studies govern consent and approval for their respective datasets. Unpublished observations in the Rab7 conditional model motivated the analysis and fall outside the experimental results reported here."
+          ]
+        },
+        {
+          "id": "consent-for-publication",
+          "title": "Consent for publication",
+          "paragraphs": [
+            "Not applicable to identifiable participant information; none is presented."
+          ]
+        },
+        {
+          "id": "availability-of-data-and-materials",
+          "title": "Availability of data and materials",
+          "paragraphs": [
+            "Table 1 lists the source studies. The study portal provides the main tables, directional gene lists, figures, atlases and supplementary methods. The GitHub project contains the portal files. Table 5 uses the two shared-gene lists and the extended source inventory from commit a99bdf6. The accompanying overlap analysis includes the input tables, Python script and gene-level results.",
+            "The Workbench v0.7.4.3 source archive includes MATLAB, R and Python code. It excludes the complete processed datasets and frozen runs. The reported computational environment used MATLAB R2026a, R 4.3.3 with edgeR and limma, and Python 3.12 with NumPy, SciPy and Matplotlib. The manuscript and the author’s original data are available under CC BY 4.0. The original datasets remain subject to their source access conditions."
+          ]
+        },
+        {
+          "id": "competing-interests",
+          "title": "Competing interests",
+          "paragraphs": [
+            "The author declares no competing financial or non-financial interests."
+          ]
+        },
+        {
+          "id": "funding",
+          "title": "Funding",
+          "paragraphs": [
+            "An internal University of Virginia Department of Neuroscience seed grant provided partial support. The author reports no external grant or commercial funding for this computational study."
+          ]
+        },
+        {
+          "id": "author-s-contributions",
+          "title": "Author's contributions",
+          "paragraphs": [
+            "M.S.Y. conceived the study, curated the cross-species source contrasts and 311-gene pathway atlas, designed and validated the MATLAB, R, and Python Bayesian forecasting software suite, generated all figures and supplementary atlases, and wrote the manuscript."
+          ]
+        },
+        {
+          "id": "acknowledgements",
+          "title": "Acknowledgements",
+          "paragraphs": [
+            "The author thanks the investigators who made the GEO and Epilepsy19 data and annotations available."
+          ]
+        },
+        {
+          "id": "use-of-computational-and-writing-tools",
+          "title": "Use of computational and writing tools",
+          "paragraphs": [
+            "The author used ChatGPT, Codex and Google Gemini / Antigravity to assist with code development, analysis organization, figure preparation and manuscript editing. PaperGuide supported literature searches, citation management and editing. The added sensitivity analysis used a Python script to count support in the published overlap tables. The author is responsible for checking the analyses, references and interpretations in the manuscript."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supplementary-material",
+      "title": "Supplementary material",
+      "paragraphs": [],
+      "subsections": []
+    }
+  ],
+  "supplementary_files": [
+    {
+      "file": "File 1",
+      "title": "Figures S1–S5, including S3A and S3B",
+      "url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/supplements/Seizure_Supplement_1_Figures_S1_to_S5.pdf"
+    },
+    {
+      "file": "File 2",
+      "title": "Complete atlases S6–S8",
+      "url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/supplements/Seizure_Supplement_2_Complete_Atlases_S6_to_S8.pdf"
+    },
+    {
+      "file": "File 3",
+      "title": "311-gene trajectory atlas",
+      "url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/supplements/Seizure_Supplement_3_311Gene_Trajectory_Atlas.pdf"
+    },
+    {
+      "file": "File 4",
+      "title": "Supporting tables and source data",
+      "url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/supplements/Seizure_Supplement_4_Supporting_Tables.zip"
+    },
+    {
+      "file": "File 5",
+      "title": "Supplementary methods S1–S21",
+      "url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/supplements/Seizure_Supplement_5_Supplementary_Methods.pdf"
+    }
+  ],
+  "tables": [
+    {
+      "num": 1,
+      "id": "table-1",
+      "title": "Studies and analysis roles",
+      "caption": "Resource inventory: 17 GEO accessions plus Epilepsy19, with separate rows for distinct cohort/evidence roles. Source contrasts and full biological-unit definitions are retained in Supporting Table 1. KA = kainate; PILO = pilocarpine; SSSE = self-sustaining status epilepticus. Clinical subgroup comparisons at the end are inventory-only and are not exposure-versus-healthy-control estimates. Group counts are source-specific exposed/control units and must not be summed across related contrasts. Role labels describe use in this project; they do not establish independence.",
+      "source_label": "Open the source data for Table 1",
+      "source_url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/data/Table_1_extended_source_inventory.csv",
+      "place_after": {
+        "section": "methods",
+        "subsection": "sources-populations-and-roles-in-the-analysis",
+        "para_index": 4
+      },
+      "columns": [
+        "Resource and reference",
+        "Species",
+        "Analysis role",
+        "Material and region",
+        "Group n"
+      ],
+      "rows": [
+        [
+          "GSE140393; Cross-sectional [12, 16]",
+          "Human",
+          "Human neuronal reference",
+          "NEUN+ neurons; Temporal neocortex",
+          "3/3"
+        ],
+        [
+          "GSE1156; 24 h [56]",
+          "Rat",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "3/3"
+        ],
+        [
+          "GSE122228; 14 d; 8 h [57, 58]",
+          "Mouse",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "3/3"
+        ],
+        [
+          "GSE153976; 24 h [17]",
+          "Mouse",
+          "Rodent context and training",
+          "NeuN- broad nonneuronal nuclei; NeuN+ neuronal nuclei; Left contralateral hippocampus",
+          "3 / 2; 3 / 3"
+        ],
+        [
+          "GSE1831 P15; 24 h; 6 h [59, 60]",
+          "Rat",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "3/3"
+        ],
+        [
+          "GSE1834 P30; 1 h; 240 h; 24 h; 6 h [59, 61]",
+          "Rat",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "3/3"
+        ],
+        [
+          "GSE198498; 1 h; 36 h; 8 h [38]",
+          "Mouse",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "3 / 2; 3 / 3; 2/3"
+        ],
+        [
+          "GSE268679; 4 d [19]",
+          "Mouse",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "5/5"
+        ],
+        [
+          "GSE47752 Dingledine PILO; 10 d; 1 d; 3 d [62]",
+          "Rat",
+          "Rodent context and training",
+          "Laser-captured dentate granule cells; neuron-enriched regional RNA; Dentate granule cells",
+          "6/6"
+        ],
+        [
+          "GSE47752 Wadman KA; 1 d; 3 d [62]",
+          "Rat",
+          "Rodent context and training",
+          "Laser-captured dentate granule cells; neuron-enriched regional RNA; Dentate granule cells",
+          "6/6"
+        ],
+        [
+          "GSE47752 Wasterlain SSSE; 10 d; 1 d; 3 d [62]",
+          "Rat",
+          "Rodent context and training",
+          "Laser-captured dentate granule cells; neuron-enriched regional RNA; Dentate granule cells",
+          "4 / 5; 6 / 5; 5/5"
+        ],
+        [
+          "GSE49849; 7 d [63, 64]",
+          "Rat",
+          "Rodent context and training",
+          "Bulk tissue; Dentate gyrus",
+          "5/5"
+        ],
+        [
+          "GSE6388; Custom [21, 65]",
+          "Mouse",
+          "Rodent context and training",
+          "Bulk tissue; Hippocampus",
+          "5/6"
+        ],
+        [
+          "GSE73878; 28 d; 7 d [18]",
+          "Mouse",
+          "Rodent context and training",
+          "Bulk tissue; CL hippocampus; IL hippocampus",
+          "9 / 5; 8 / 4"
+        ],
+        [
+          "GSE198498; 1 / 8 / 36 hours [38]",
+          "Mouse",
+          "Historical prior estimation",
+          "Regional bulk tissue; no NeuN sorting; Hippocampus",
+          "3/2; 2/3; 3/3"
+        ],
+        [
+          "GSE213393; 3 / 7 / 14 days; each hemisphere [37, 66]",
+          "Mouse",
+          "Historical prior estimation",
+          "Regional bulk tissue; no NeuN sorting; Dorsal dentate gyrus",
+          "4 / 4 each time-side"
+        ],
+        [
+          "GSE50079; 84-day observation [39, 67]",
+          "Rat",
+          "Historical prior estimation",
+          "Regional bulk tissue; no NeuN sorting; Dorsal hippocampus",
+          "3/3"
+        ],
+        [
+          "Epilepsy19 (Pfisterer 2020); Cross-sectional epilepsy/control [13]",
+          "Human",
+          "External neuronal test",
+          "Pan-neuronal donor pseudobulk from snRNA-seq; Temporal cortex",
+          "8 / 8 donors"
+        ],
+        [
+          "GSE28674; Chronic disease [20]",
+          "Human",
+          "Inventory only; not selected in main analyses",
+          "Bulk tissue; Hippocampal CA3",
+          "6 / 12"
+        ],
+        [
+          "GSE6773; Custom [22]",
+          "Human",
+          "Inventory only; not selected in main analyses",
+          "Ion-channel splice events; Temporal neocortex",
+          "10 / 10"
+        ],
+        [
+          "GSE71058; Clinical subgroup [23]",
+          "Human",
+          "Inventory only; not selected in main analyses",
+          "Laser-captured neurons; Dentate granule cells",
+          "5/7"
+        ]
+      ]
+    },
+    {
+      "num": 2,
+      "id": "table-2",
+      "title": "Human reference Rab effects, continuous forecasts and external neuronal observations",
+      "caption": "Reference effects are from GSE140393; external effects are from donor-level Epilepsy19 pan-neuronal analysis. P(decrease) refers to the historical-prior forecast for a new target effect, not disease probability. All external Rab adjusted P values exceed 0.05; all available Rab direction probabilities remain below 0.90. NA is unavailable: RAB7A has no eligible forecast; RAB5C has no external estimate. Effects are log2 fold changes. Full intervals, cohort counts and sensitivity variants accompany the machine-readable tables.",
+      "source_label": "Open the source data for Table 2",
+      "source_url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/data/Table_2_extended_Rab_probabilities.csv",
+      "place_after": {
+        "section": "results",
+        "subsection": "continuous-rab-forecasts-and-external-observations",
+        "para_index": 1
+      },
+      "columns": [
+        "Gene",
+        "Reference log2FC",
+        "Reference adj. P",
+        "Forecast P(decrease)",
+        "External log2FC",
+        "External adj. P"
+      ],
+      "rows": [
+        [
+          "RAB1A",
+          "−2.21",
+          "7.54e-08",
+          "0.343",
+          "−0.035",
+          "0.876"
+        ],
+        [
+          "RAB2A",
+          "−1.89",
+          "2.08e-09",
+          "0.508",
+          "−0.325",
+          "0.206"
+        ],
+        [
+          "RAB3A",
+          "−1.85",
+          "0.00551",
+          "0.683",
+          "−1.08",
+          "0.217"
+        ],
+        [
+          "RAB4A",
+          "−0.58",
+          "0.456",
+          "0.502",
+          "−0.641",
+          "0.0855"
+        ],
+        [
+          "RAB5A",
+          "−0.973",
+          "0.0134",
+          "0.494",
+          "−0.397",
+          "0.0872"
+        ],
+        [
+          "RAB5B",
+          "−1.03",
+          "0.000173",
+          "0.56",
+          "−0.676",
+          "0.152"
+        ],
+        [
+          "RAB5C",
+          "−1.13",
+          "0.0248",
+          "0.505",
+          "NA",
+          "NA"
+        ],
+        [
+          "RAB7A",
+          "−1.47",
+          "0.00724",
+          "NA",
+          "0.0833",
+          "0.631"
+        ],
+        [
+          "RAB8A",
+          "0.0179",
+          "0.983",
+          "0.508",
+          "−0.202",
+          "0.545"
+        ],
+        [
+          "RAB9A",
+          "−0.602",
+          "0.553",
+          "0.586",
+          "0.0735",
+          "0.795"
+        ],
+        [
+          "RAB11A",
+          "−1.22",
+          "0.0107",
+          "0.52",
+          "0.286",
+          "0.481"
+        ],
+        [
+          "RAB14",
+          "−1.42",
+          "2.45e-08",
+          "0.563",
+          "−1.09",
+          "0.0964"
+        ],
+        [
+          "RAB21",
+          "−1.34",
+          "0.022",
+          "0.46",
+          "−0.666",
+          "0.101"
+        ],
+        [
+          "RAB35",
+          "−0.0874",
+          "0.927",
+          "0.537",
+          "−0.0676",
+          "0.82"
+        ]
+      ]
+    },
+    {
+      "num": 3,
+      "id": "table-3",
+      "title": "Panel coverage and historical-prior forecast performance",
+      "caption": "Each row summarizes separate per-gene fits. Panels overlap and are not independent experiments or joint pathway predictors. Sign agreement and observation-predictive interval coverage use scored genes as denominators. Baseline gain compares the historical fitted model with the fixed broad zero-centered baseline; prior increment compares it with the default fitted model. Scores use natural-log units. The source table retains all unrounded values.",
+      "source_label": "Open the source data for Table 3",
+      "source_url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/data/Table_3__panel_forecast_performance.csv",
+      "place_after": {
+        "section": "results",
+        "subsection": "how-well-did-rodent-effects-forecast-human-neuronal-expression",
+        "para_index": 2
+      },
+      "columns": [
+        "Panel",
+        "Panel n",
+        "Scored n",
+        "Signs agree",
+        "95% covered",
+        "Baseline gain",
+        "Prior increment"
+      ],
+      "rows": [
+        [
+          "Human reference Rab panel",
+          "14",
+          "12",
+          "7/12",
+          "12/12",
+          "0.484",
+          "0.00338"
+        ],
+        [
+          "RAB7 late-endosome/lysosome trafficking core",
+          "36",
+          "26",
+          "13/26",
+          "26/26",
+          "0.285",
+          "0.00558"
+        ],
+        [
+          "Autophagy-to-lysosome fusion and cargo clearance",
+          "46",
+          "35",
+          "17/35",
+          "35/35",
+          "0.417",
+          "0.00424"
+        ],
+        [
+          "Lysosomal acidification, ion homeostasis, and proteolysis",
+          "46",
+          "31",
+          "17/31",
+          "31/31",
+          "0.282",
+          "0.00375"
+        ],
+        [
+          "Phagosome maturation, acidification, and phagolysosome formation",
+          "52",
+          "25",
+          "15/25",
+          "25/25",
+          "0.371",
+          "0.00233"
+        ],
+        [
+          "Neuronal ceroid lipofuscinosis/lysosomal epilepsy core",
+          "18",
+          "11",
+          "9/11",
+          "11/11",
+          "0.417",
+          "−0.00164"
+        ],
+        [
+          "Neurologic lysosomal storage disease genes with seizure relevance",
+          "38",
+          "29",
+          "14/29",
+          "28/29",
+          "0.267",
+          "0.00618"
+        ],
+        [
+          "Focused genetic epilepsy and excitability core",
+          "77",
+          "65",
+          "38/65",
+          "63/65",
+          "0.361",
+          "0.00411"
+        ],
+        [
+          "Acute seizure/neuronal activity immediate-early response",
+          "35",
+          "27",
+          "2/27",
+          "22/27",
+          "−0.454",
+          "0.229"
+        ],
+        [
+          "Seizure-associated neuroinflammation and gliosis",
+          "40",
+          "15",
+          "6/15",
+          "14/15",
+          "0.0885",
+          "0.0241"
+        ],
+        [
+          "Rab7–lysosome–seizure bridge panel",
+          "53",
+          "36",
+          "22/36",
+          "36/36",
+          "0.422",
+          "0.0024"
+        ],
+        [
+          "Original mapped overlap candidates",
+          "11",
+          "10",
+          "8/10",
+          "9/10",
+          "0.354",
+          "0.0239"
+        ],
+        [
+          "All unique candidates",
+          "321",
+          "226",
+          "107/226",
+          "217/226",
+          "0.25",
+          "0.0325"
+        ]
+      ]
+    },
+    {
+      "num": 4,
+      "id": "table-4",
+      "title": "External mechanistic-core associations and forecast-threshold context",
+      "caption": "The six core rows were selected because their external source adjusted P values were below 0.05. The three context rows were selected by the existing any-prior-variant direction rule. This table is outcome-informed, not a new confirmatory testing family. P(increase) is displayed consistently across all rows; P(decrease) = 1 − P(increase). ATG16L1 lacked an eligible forecast. Only VIM combined a ≥0.90 forecast direction with external adjusted P < 0.05; GFAP and HSPB1 did not. RNA effects do not demonstrate altered protein abundance or activity.",
+      "source_label": "Open the source data for Table 4",
+      "source_url": "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/data/Table_4_core_and_context_observations.csv",
+      "place_after": {
+        "section": "results",
+        "subsection": "continuous-rab-forecasts-and-external-observations",
+        "para_index": 3
+      },
+      "columns": [
+        "Gene",
+        "Panel role",
+        "Historical P(increase)",
+        "External log2FC",
+        "External adj. P"
+      ],
+      "rows": [
+        [
+          "SNAP29",
+          "Core",
+          "0.595",
+          "1.1",
+          "0.0333"
+        ],
+        [
+          "ARL8B",
+          "Core",
+          "0.481",
+          "−1.03",
+          "0.037"
+        ],
+        [
+          "ATG16L1",
+          "Core",
+          "NA",
+          "−0.889",
+          "0.0309"
+        ],
+        [
+          "SCARB2",
+          "Core",
+          "0.668",
+          "−0.773",
+          "0.0414"
+        ],
+        [
+          "MAN2B1",
+          "Core",
+          "0.514",
+          "1.17",
+          "0.039"
+        ],
+        [
+          "TFRC",
+          "Core",
+          "0.433",
+          "−0.589",
+          "0.0375"
+        ],
+        [
+          "GFAP",
+          "Context",
+          "0.968",
+          "1.82",
+          "0.0889"
+        ],
+        [
+          "VIM",
+          "Context",
+          "0.907",
+          "2.01",
+          "0.0447"
+        ],
+        [
+          "HSPB1",
+          "Context",
+          "0.826",
+          "−0.0722",
+          "0.937"
+        ]
+      ]
+    },
+    {
+      "num": 5,
+      "id": "table-5",
+      "title": "Sensitivity of the three-species overlap to the support requirement",
+      "caption": "Each criterion applies separately to mouse and rat data. Counts refer to genes from the original 29 that retain support. We kept the human criterion and opposite-direction exclusions fixed. Multiple contrasts can share a cohort, and multiple cohorts can share a GEO accession.",
+      "place_after": {
+        "section": "results",
+        "subsection": "how-the-overlap-changed-with-the-support-requirement",
+        "para_index": 2
+      },
+      "columns": [
+        "Required in each rodent species",
+        "Up",
+        "Down",
+        "Genes retained"
+      ],
+      "rows": [
+        [
+          "≥1 contrast",
+          "8",
+          "21",
+          "All original members (Fig. 2)"
+        ],
+        [
+          "≥2 contrasts",
+          "0",
+          "5",
+          "HLF, SLC6A1, TPRG1L, GPR12, FAIM2"
+        ],
+        [
+          "≥2 cohort labels",
+          "0",
+          "3",
+          "HLF, SLC6A1, TPRG1L"
+        ],
+        [
+          "≥2 GEO series",
+          "0",
+          "2",
+          "HLF, SLC6A1"
+        ]
+      ],
+      "subtable": {
+        "title": "Support for the two trafficking candidates",
+        "intro": "The only qualifying mouse comparison for both RAB3A and C5orf51 came from GSE122228 at 8 h. Both genes also met the threshold in the Wadman day 1 comparison in rat GSE47752. The table describes the sensitivity of the original selection to counting rules. It does not test for enrichment or refit a statistical model.",
+        "columns": [
+          "Gene",
+          "Human log2FC",
+          "Human adj. P",
+          "Mouse",
+          "Rat",
+          "Mouse series",
+          "Rat series"
+        ],
+        "rows": [
+          [
+            "RAB3A",
+            "−1.85",
+            "0.00551",
+            "1/6",
+            "3/16",
+            "1",
+            "2"
+          ],
+          [
+            "C5orf51",
+            "−1.21",
+            "0.0408",
+            "1/6",
+            "1/8",
+            "1",
+            "1"
+          ]
+        ],
+        "footnote": "Mouse and rat fractions give the number of supporting contrasts divided by the number assessed for that gene. Series columns count distinct supporting GEO accessions. Human estimates come from GSE140393. C5orf51 is the source symbol for RIMOC1.",
+        "links": [
+          [
+            "Table 5 analysis, input data and gene-level results (ZIP)",
+            "https://yorekms.github.io/seizure-transcriptomics-workbench/assets/supplements/Seizure_Overlap_Sensitivity.zip"
+          ],
+          [
+            "Eight shared increases",
+            "https://github.com/yorekms/seizure-transcriptomics-workbench/blob/a99bdf643693bb42445c684e1145d4f4ae2c4098/docs/assets/data/Shared_gene_all_three_up.csv"
+          ],
+          [
+            "Twenty-one shared decreases",
+            "https://github.com/yorekms/seizure-transcriptomics-workbench/blob/a99bdf643693bb42445c684e1145d4f4ae2c4098/docs/assets/data/Shared_gene_all_three_down.csv"
+          ],
+          [
+            "Source inventory and species assignments",
+            "https://github.com/yorekms/seizure-transcriptomics-workbench/blob/a99bdf643693bb42445c684e1145d4f4ae2c4098/docs/assets/data/Table_1_extended_source_inventory.csv"
+          ]
+        ]
+      }
+    }
+  ],
+  "figures": [
+    {
+      "num": 1,
+      "id": "fig-1",
+      "title": "Study motivation, core mechanistic pathways, and evidence design",
+      "legend": "A. Unpublished laboratory observation that motivated the study. Mice carrying the floxed Rab7 allele and Camk2a-Cre (T29-1) showed spontaneous behavioral seizures and premature lethality (preliminary observational phenotype; animal counts, exact onset ages, and survival distributions are not modeled here as a primary experimental study). B Mechanistic domains linking Rab7 and endolysosomal trafficking to neuronal physiology: (1) late endosomal transport, axonal retrograde trafficking, and neurotrophic signaling; (2) endosomal receptor recycling, surface residency, and synaptic strength; (3) autophagic cargo delivery and lysosomal degradation; and (4) organelle contact sites (e.g., mitochondria–lysosome contact dynamics). C Testable analytical questions: determining which components of the endolysosomal machinery are altered across published seizure transcriptomes, evaluating whether transcript-level associations transfer across neuronal compartments and species, and identifying candidates requiring direct functional testing.",
+      "image": "assets/figures/Figure_1_Study_Design.png",
+      "place_after": {
+        "section": "background",
+        "subsection": null,
+        "para_index": 8
+      }
+    },
+    {
+      "num": 2,
+      "id": "fig-2",
+      "title": "Human neuronal Rab associations and cross-species overlap",
+      "legend": "A reference study structure for the human neuronal anchor (GSE140393): sorted NeuN+ nuclei from temporal neocortex of 3 surgical TLE donors compared with 3 non-epileptic autopsy controls (1,643 source adjusted P < 0.05 hits out of 12,864 eligible effects; differential procurement between surgical and autopsy cohorts represents an unavoidable clinical and technical confounder). B Volcano plot of genome-wide differential expression in human NeuN+ nuclei plotting −log10(source adjusted P) against source log2 fold change (TLE minus control). Horizontal dotted line denotes the source significance threshold (adjusted P = 0.05). Rab GTPase family genes (Rab-prefix) are highlighted in dark blue; light gray dots represent all other tested background genes. C Forest plot of effect estimates for 14 selected Rab GTPases in the human neuronal reference. Points indicate source log2 fold change; horizontal error bars represent approximate 95% Wald confidence intervals (log2FC ± 1.96 × author-reported lfcSE). Solid blue circles denote genes meeting source adjusted P < 0.05; open circles indicate genes not meeting the threshold. Vertical dotted line indicates zero effect. Ten of 14 Rab genes (RAB1A, RAB2A, RAB3A, RAB5A, RAB5B, RAB5C, RAB7A, RAB11A, RAB14, RAB21) show significant downregulation in TLE. D, E Schematic Venn diagrams illustrating directional overlap across human NeuN+ neuronal nuclei (GSE140393; blue), mouse seizure models (orange), and rat regional tissue models (green) across a common assessed universe of 8,203 shared genes for shared increases (D) and shared decreases (E). Inclusion rule for rodent sets: Requires at least one selected source contrast meeting adjusted P < 0.05 in that direction; genes with significant conflicting/opposite-direction effects within a species are excluded from that species' directional set. Overlap counts for shared increases (D): Human NeuN+ unique = 329; Mouse unique = 675; Rat unique = 620; Human ∩ Mouse only = 27; Human ∩ Rat only = 27; Mouse ∩ Rat only = 334; All-three species intersection = 8 genes (C9orf3, SHB, TET3, PREB, CHKA, HR, CARD19, ST6GALNAC4). Overlap counts for shared decreases (E): Human NeuN+ unique = 515; Mouse unique = 668; Rat unique = 847; Human ∩ Mouse only = 57; Human ∩ Rat only = 42; Mouse ∩ Rat only = 242; All-three species intersection = 21 genes (HLF, SLC6A1, TPRG1L, GPR12, FAIM2, CHN1, RAB3A, NCALD, GPD2, ANKH, NR1D2, TRUB1, ACOT13, CAMK4, SYNPR, MAT2B, TMEM245, SERPINI1, C5orf51, MTURN, CMSS1).",
+      "image": "assets/figures/Figure_2_Human_NeuN_Rab_Overlap.png",
+      "place_after": {
+        "section": "results",
+        "subsection": "human-neuronal-rab-associations-and-cross-species-context",
+        "para_index": 2
+      }
+    },
+    {
+      "num": 3,
+      "id": "fig-3",
+      "title": "Expression of core Rab7, endosomal, lysosomal, and phagosomal panels across sampled seizure contexts",
+      "legend": "Heatmaps and representative longitudinal time courses across four predefined mechanistic panels comprising 134 unique genes (the full 311-gene, ten-panel extension is provided in Supplementary Figure S6 and the trajectory atlas with 52 plot pages and a panel key): A Rab7 trafficking and lysosome identity (A1: heatmap of 12 representative genes; A2, A3: longitudinal time courses for Lamp1 and Lamp2). B Autophagy-to-lysosome fusion and cargo handling (B1: heatmap of 14 representative genes; B2, B3: longitudinal time courses for Snap29 and Snap23). C Acidification and lysosomal proteolysis (C1: heatmap of 14 representative genes; C2, C3: longitudinal time courses for Ctsd and Ctsb). D Phagosome maturation in seizure tissue (D1: heatmap of 16 representative genes; D2, D3: longitudinal time courses for Cyba and Itgb2). Heatmap formatting and encodings: Colors encode source log2 fold change from −4 (blue) to +4 (gold/orange), with saturation beyond ±4. Black dots indicate source adjusted P < 0.05. Light gray cells denote unavailable/unmeasured genes. Columns represent 22 experimental contexts arranged chronologically (1 h to 28 d post-insult). Context outlines: Purple rectangular borders highlight mouse NeuN− nonneuronal sorted nuclei at 24 h (GSE153976); dark teal rectangular borders highlight mouse contralateral hippocampus at chronic day 28 (GSE73878). Hit-rate denominators: Footnotes below heatmaps document assessed genes meeting significance in specific benchmark columns (e.g., in the 28-day contralateral mouse context, 0/114 assessed core genes crossed adjusted P < 0.05; 20 were unavailable). Trajectory plots: Elapsed time post-exposure is plotted on a logarithmic scale (6 h, 8 h, 1 d, 3 d, 7 d, 10 d, 14 d, 28 d). Y-axis shows source log2 fold change. Whiskers denote source model standard errors (SE). Dashed connector lines represent descriptive guides connecting compatible strata (species, model, tissue) and do not represent repeated measurements from the same animals. Marker shapes encode specific studies and models (GSE1834, GSE1831, GSE122228, GSE1156, GSE47752 pilocarpine/kainate/SSSE, GSE73878, GSE49849); marker fills indicate source statistical significance: open circles (P ≥ 0.05), light filled circles (0.01 ≤ P < 0.05), medium filled circles (0.001 ≤ P < 0.01), dark filled circles (P < 0.001); squares and triangles distinguish model/hemisphere conditions.",
+      "image": "assets/figures/Figure_3_Endolysosomal_Contexts.png",
+      "place_after": {
+        "section": "results",
+        "subsection": "mechanistic-core-expression-varied-across-sampled-contexts",
+        "para_index": 2
+      }
+    },
+    {
+      "num": 4,
+      "id": "fig-4",
+      "title": "Concordance of Rab and endolysosomal genes across neuronal and nonneuronal NeuN compartments",
+      "legend": "Scatter plots comparing human temporal cortex NeuN+ neuronal differential expression (GSE140393; X-axis) against mouse hippocampal NeuN+ neuronal nuclei (A; 9,868 shared tested genes) or mouse hippocampal NeuN− nonneuronal nuclei (B; 9,869 shared tested genes) at 24 h post-kainate (GSE153976; Y-axis). Directional categories (requiring both source adjusted P < 0.05): Both up (orange upward triangles): A, 11 genes; B, 6 genes; Both down (blue downward triangles): A, 6 genes; B, 1 gene; Opposed direction (pink diamonds): A, 22 genes; B, 10 genes; Other shared tested background genes (gray circles): A, 9,829 genes; B, 9,852 genes. Membership overlays (independent of directional classification): Blue open squares mark available core-panel genes (93 genes per plot); black open rings mark motivating endolysosomal genes (18 genes per plot). Labeled genes: Key endolysosomal candidates labeled directly on the plots include SCARB2, LAMP2, TFRC, CTSD, SNAP29, ATP6V1A, ATG5, STX17, SNAP23, LAMP1, ATP6V0A2, CLCN7, ATG7, MCOLN1, VPS41, MAN2B1, VPS39, and FYCO1.",
+      "image": "assets/figures/Figure_4_NeuN_Concordance.png",
+      "place_after": {
+        "section": "results",
+        "subsection": "mechanistic-core-expression-varied-across-sampled-contexts",
+        "para_index": 4
+      }
+    },
+    {
+      "num": 5,
+      "id": "fig-5",
+      "title": "Rab genes and pathway context in Bayesian external neuronal forecasting",
+      "legend": "Retrospective evaluation of hierarchical Bayesian effect forecasts across 321 candidates (235 forecastable, 226 scored in the primary neuronal comparison using frozen models). A Retrospective evaluation of the 14 human reference Rab GTPase genes (14 retained, 13 forecastable, 13 externally observed, 12 scored; 7/12 point directions agree). Reference effects (brown, left): GSE140393 NeuN+ reference log2FC; horizontal bars indicate approximate 95% Wald intervals; filled brown squares denote source adjusted P < 0.05. Rodent-trained forecasts (teal, middle): Posterior forecast distributions trained on 8 rodent contrast choices using historical priors; horizontal bars represent 95% latent-effect predictive intervals (incorporating between-cohort heterogeneity and target transport SD = 0.5); circles fill only when direction probability P(direction) ≥ 0.90 (none reached in this panel). Annotated values report direction probabilities (e.g., RAB3A P(down) = 0.683; RAB5B P(down) = 0.560; RAB14 P(down) = 0.563; RAB4A P(down) = 0.502; RAB5A P(up) = 0.506 / P(down) = 0.494; RAB21 P(up) = 0.540 / P(down) = 0.460). RAB7A lacked an eligible forecast due to strict orthology mapping exclusion; RAB5C lacked an external observation. External neuronal observations (purple, right): Donor-level pan-neuronal pseudobulk from Epilepsy19 snRNA-seq (8 TLE vs. 8 control donors; 23,039 tested genes); horizontal bars indicate pointwise 95% moderated-t intervals; diamonds fill only when source adjusted P < 0.05 (none crossed threshold). Annotated values report observed log2FC and adjusted P values (RAB3A: −1.08, q = 0.217; RAB14: −1.09, q = 0.096; RAB4A: −0.64, q = 0.0855; RAB5A: −0.40, q = 0.087; RAB21: −0.67, q = 0.101; RAB5B: −0.68, q = 0.152). Highlighted rows: Purple bands mark six selected examples among the ten Rab genes with negative external estimates. B Forecast intervals (teal) and external observations (purple) for 27 motivating mechanistic genes across four core panels (P01 late endosome, P02 autophagy fusion, P03 acidification/proteolysis, P04 phagosome maturation). Genes lacking forecasts (RAB7A, RILP, PLEKHM1, VAMP8, CTSB, CTSS, CYBA, ITGB2, SQSTM1) or external observations (CTSD) are explicitly marked. Four of the displayed core genes (SNAP29, SCARB2, MAN2B1, TFRC) crossed external adjusted P < 0.05 (filled diamonds), but none reached the P(direction) ≥ 0.90 forecast threshold. C Summary metrics across 12 candidate panels: Coverage: Horizontal bars indicate scored genes (teal), forecastable genes (light teal), and total declared panel genes (black outline). Mean log-score gain vs. fixed baseline: Compares predictive log-score density against a fixed broad zero-centered baseline across default priors (gray circles), historical priors (teal diamonds), and doubled-historical-SD priors (orange squares). Point-sign agreement (%): Percentage of scored genes where the historical forecast mean sign matched the observed point estimate sign. Denominators indicate scored gene counts. D Forecast threshold benchmarks using context genes (GFAP, VIM, HSPB1). Left: forecast probability of increase across default, historical, and doubled-historical-SD prior variants. GFAP and VIM exceed 0.90 under default and historical priors; HSPB1 exceeds 0.90 only under doubled historical SD. Right: observed log2FC and 95% confidence intervals in Epilepsy19 pan-neuronal data. VIM alone crosses both thresholds (P(increase) = 0.907; obs = +2.01, adjusted P = 0.0447); GFAP fails external significance (q = 0.0889), and HSPB1 has an estimate near zero (q = 0.937).",
+      "image": "assets/figures/Figure_5_Rab_Pathway_Forecasts.png",
+      "place_after": {
+        "section": "results",
+        "subsection": "how-well-did-rodent-effects-forecast-human-neuronal-expression",
+        "para_index": 5
+      }
+    }
+  ],
+  "references": [
+    {
+      "num": 1,
+      "text": "Guerra F, Bucci C. Multiple Roles of the Small GTPase Rab7. Cells. 2016;5:34. doi:10.3390/cells5030034"
+    },
+    {
+      "num": 2,
+      "text": "Mulligan RJ, Winckler B. Regulation of Endosomal Trafficking by Rab7 and Its Effectors in Neurons: Clues from Charcot–Marie–Tooth 2B Disease. Biomolecules. 2023;13:1399. doi:10.3390/biom13091399"
+    },
+    {
+      "num": 3,
+      "text": "Ponomareva OY, Eliceiri KW, Halloran MC. Charcot-Marie-Tooth 2b associated Rab7 mutations cause axon growth and guidance defects during vertebrate sensory neuron development. Neural Dev. 2016;11:2. doi:10.1186/s13064-016-0058-x"
+    },
+    {
+      "num": 4,
+      "text": "Cogli L, Progida C, Lecci R, Bramato R, Krüttgen A, Bucci C. CMT2B-associated Rab7 mutants inhibit neurite outgrowth. Acta Neuropathol. 2010;120:491–501. doi:10.1007/s00401-010-0696-8"
+    },
+    {
+      "num": 5,
+      "text": "McCray BA, Skordalakes E, Taylor JP. Disease mutations in Rab7 result in unregulated nucleotide exchange and inappropriate activation. Human Molecular Genetics. 2010;19:1033–47. doi:10.1093/hmg/ddp567"
+    },
+    {
+      "num": 6,
+      "text": "Deinhardt K, Salinas S, Verastegui C, Watson R, Worth D, Hanrahan S, et al. Rab5 and Rab7 Control Endocytic Sorting along the Axonal Retrograde Transport Pathway. Neuron. 2006;52:293–305. doi:10.1016/j.neuron.2006.08.018"
+    },
+    {
+      "num": 7,
+      "text": "Zhang K, Fishel Ben Kenan R, Osakada Y, Xu W, Sinit RS, Chen L, et al. Defective Axonal Transport of Rab7 GTPase Results in Dysregulated Trophic Signaling. J Neurosci. 2013;33:7451–62. doi:10.1523/jneurosci.4322-12.2013"
+    },
+    {
+      "num": 8,
+      "text": "Markworth R, Dambeck V, Steinbeck LM, Koufali A, Bues B, Dankovich TM, et al. Tubular microdomains of Rab7-positive endosomes retrieve TrkA, a mechanism disrupted in Charcot–Marie–Tooth disease 2B. Journal of Cell Science. 2021;134:jcs258559. doi:10.1242/jcs.258559"
+    },
+    {
+      "num": 9,
+      "text": "Gutierrez MG, Munafó DB, Berón W, Colombo MI. Rab7 is required for the normal progression of the autophagic pathway in mammalian cells. Journal of Cell Science. 2004;117:2687–97. doi:10.1242/jcs.01114"
+    },
+    {
+      "num": 10,
+      "text": "Wong YC, Ysselstein D, Krainc D. Mitochondria–lysosome contacts regulate mitochondrial fission via RAB7 GTP hydrolysis. Nature. 2018;554:382–6. doi:10.1038/nature25486"
+    },
+    {
+      "num": 11,
+      "text": "Fernández-Monreal M, Brown TC, Royo M, Esteban JA. The Balance between Receptor Recycling and Trafficking toward Lysosomes Determines Synaptic Strength during Long-Term Depression. J Neurosci. 2012;32:13200–5. doi:10.1523/jneurosci.0061-12.2012"
+    },
+    {
+      "num": 12,
+      "text": "Pai B, Tome-Garcia J, Cheng WS, Nudelman G, Beaumont KG, Ghatan S, et al. High-resolution transcriptomics informs glial pathology in human temporal lobe epilepsy. Acta Neuropathol Commun. 2022;10:149. doi:10.1186/s40478-022-01453-1"
+    },
+    {
+      "num": 13,
+      "text": "Pfisterer U, Petukhov V, Demharter S, Meichsner J, Thompson JJ, Batiuk MY, et al. Identification of epilepsy-associated neuronal subtypes and gene expression underlying epileptogenesis. Nat Commun. 2020;11:5038. doi:10.1038/s41467-020-18752-7"
+    },
+    {
+      "num": 14,
+      "text": "Geppert M, Goda Y, Stevens CF, Südhof TC. The small GTP-binding protein Rab3A regulates a late step in synaptic vesicle fusion. Nature. 1997;387:810–4. doi:10.1038/42954"
+    },
+    {
+      "num": 15,
+      "text": "Edgar R, Domrachev M, Lash AE. Gene Expression Omnibus: NCBI gene expression and hybridization array data repository. Nucleic Acids Res. 2002;30:207–10. doi:10.1093/nar/30.1.207"
+    },
+    {
+      "num": 16,
+      "text": "NCBI Gene Expression Omnibus. GSE140393: GEO series record. NCBI Gene Expression Omnibus. 2020."
+    },
+    {
+      "num": 17,
+      "text": "NCBI Gene Expression Omnibus. GSE153976: GEO series record. NCBI Gene Expression Omnibus. 2020."
+    },
+    {
+      "num": 18,
+      "text": "NCBI Gene Expression Omnibus. GSE73878: Time-dependent transcriptomic profiles of mouse hippocampus in kainic acid-induced mesial temporal lobe epilepsy (MTLE). NCBI Gene Expression Omnibus. 2015."
+    },
+    {
+      "num": 19,
+      "text": "NCBI Gene Expression Omnibus. GSE268679: GEO series record. NCBI Gene Expression Omnibus. 2024."
+    },
+    {
+      "num": 20,
+      "text": "NCBI Gene Expression Omnibus. GSE28674: Hippocampal CA3 Transcriptome Signature and Dentate Gyrus MRI Features Correlate with Initial Precipitating Injury in Refractory Temporal Lobe Epilepsy. NCBI Gene Expression Omnibus. 2011."
+    },
+    {
+      "num": 21,
+      "text": "NCBI Gene Expression Omnibus. GSE6388: Neocortical and hippocampal gene expression in kainate- and nicotine-injected juvenile mice. NCBI Gene Expression Omnibus. 2006."
+    },
+    {
+      "num": 22,
+      "text": "NCBI Gene Expression Omnibus. GSE6773: GEO series record. NCBI Gene Expression Omnibus. 2007."
+    },
+    {
+      "num": 23,
+      "text": "NCBI Gene Expression Omnibus. GSE71058: GEO series record. NCBI Gene Expression Omnibus. 2016."
+    },
+    {
+      "num": 24,
+      "text": "Smyth GK. Linear Models and Empirical Bayes Methods for Assessing Differential Expression in Microarray Experiments. Stat Appl Genet Mol Biol. 2004;3:Article3. doi:10.2202/1544-6115.1027"
+    },
+    {
+      "num": 25,
+      "text": "Ritchie ME, Phipson B, Wu D, Hu Y, Law CW, Shi W, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 2015;43:e47. doi:10.1093/nar/gkv007"
+    },
+    {
+      "num": 26,
+      "text": "Law CW, Chen Y, Shi W, Smyth GK. voom: precision weights unlock linear model analysis tools for RNA-seq read counts. Genome Biol. 2014;15:R29. doi:10.1186/gb-2014-15-2-r29"
+    },
+    {
+      "num": 27,
+      "text": "Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 2014;15:550. doi:10.1186/s13059-014-0550-8"
+    },
+    {
+      "num": 28,
+      "text": "Benjamini Y, Hochberg Y. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society Series B: Statistical Methodology. 1995;57:289–300. doi:10.1111/j.2517-6161.1995.tb02031.x"
+    },
+    {
+      "num": 29,
+      "text": "The MathWorks, Inc. rnaseqde documentation. Accessed 12 September 2026."
+    },
+    {
+      "num": 30,
+      "text": "Herrero J, Muffato M, Beal K, Fitzgerald S, Gordon L, Pignatelli M, et al. Ensembl comparative genomics resources. Database (Oxford). 2016;2016:bav096. doi:10.1093/database/bav096"
+    },
+    {
+      "num": 31,
+      "text": "Schild AHE, Voracek M. Finding your way out of the forest without a trail of bread crumbs: development and evaluation of two novel displays of forest plots. Res Synth Methods. 2015;6:74–86. doi:10.1002/jrsm.1125"
+    },
+    {
+      "num": 32,
+      "text": "Robinson MD, Oshlack A. A scaling normalization method for differential expression analysis of RNA-seq data. Genome Biol. 2010;11:R25. doi:10.1186/gb-2010-11-3-r25"
+    },
+    {
+      "num": 33,
+      "text": "Robinson MD, McCarthy DJ, Smyth GK. edgeR : a Bioconductor package for differential expression analysis of digital gene expression data. Bioinformatics. 2010;26:139–40. doi:10.1093/bioinformatics/btp616"
+    },
+    {
+      "num": 34,
+      "text": "Röver C. Bayesian Random-Effects Meta-Analysis Using the bayesmeta R Package. J Stat Soft. 2020;93:1–51. doi:10.18637/jss.v093.i06"
+    },
+    {
+      "num": 35,
+      "text": "Röver C, Bender R, Dias S, Schmid CH, Schmidli H, Sturtz S, et al. On weakly informative prior distributions for the heterogeneity parameter in Bayesian random-effects meta-analysis. Res Synth Methods. 2021;12:448–74. doi:10.1002/jrsm.1475"
+    },
+    {
+      "num": 36,
+      "text": "Thompson SG, Higgins JPT. How should meta-regression analyses be undertaken and interpreted? Stat Med. 2002;21:1559–73. doi:10.1002/sim.1187"
+    },
+    {
+      "num": 37,
+      "text": "Mardones MD, Gupta K. Transcriptome Profiling of the Hippocampal Seizure Network Implicates a Role for Wnt Signaling during Epileptogenesis in a Mouse Model of Temporal Lobe Epilepsy. Int J Mol Sci. 2022;23:12030. doi:10.3390/ijms231912030"
+    },
+    {
+      "num": 38,
+      "text": "NCBI Gene Expression Omnibus. GSE198498: GEO series record. NCBI Gene Expression Omnibus. 2023."
+    },
+    {
+      "num": 39,
+      "text": "Kobow K, Kaspi A, Harikrishnan KN, Kiese K, Ziemann M, Khurana I, et al. Deep sequencing reveals increased DNA methylation in chronic rat epilepsy. Acta Neuropathol. 2013;126:741–56. doi:10.1007/s00401-013-1168-8"
+    },
+    {
+      "num": 40,
+      "text": "Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. Bayesian Data Analysis. Chapman and Hall/CRC; 2013. doi:10.1201/b16018"
+    },
+    {
+      "num": 41,
+      "text": "Harris CR, Millman KJ, van der Walt SJ, Gommers R, Virtanen P, Cournapeau D, et al. Array programming with NumPy. Nature. 2020;585:357–62. doi:10.1038/s41586-020-2649-2"
+    },
+    {
+      "num": 42,
+      "text": "Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods. 2020;17:261–72. doi:10.1038/s41592-019-0686-2"
+    },
+    {
+      "num": 43,
+      "text": "Squair JW, Gautier M, Kathe C, Anderson MA, James ND, Hutson TH, et al. Confronting false discoveries in single-cell differential expression. Nat Commun. 2021;12:5692. doi:10.1038/s41467-021-25960-2"
+    },
+    {
+      "num": 44,
+      "text": "Zimmerman KD, Espeland MA, Langefeld CD. A practical solution to pseudoreplication bias in single-cell studies. Nat Commun. 2021;12:738. doi:10.1038/s41467-021-21038-1"
+    },
+    {
+      "num": 45,
+      "text": "Gneiting T, Raftery AE. Strictly Proper Scoring Rules, Prediction, and Estimation. Journal of the American Statistical Association. 2007;102:359–78. doi:10.1198/016214506000001437"
+    },
+    {
+      "num": 46,
+      "text": "Carvill GL, McMahon JM, Schneider A, Zemel M, Myers CT, Saykally J, et al. Mutations in the GABA Transporter SLC6A1 Cause Epilepsy with Myoclonic-Atonic Seizures. The American Journal of Human Genetics. 2015;96:808– 15. doi:10.1016/j.ajhg.2015.02.016"
+    },
+    {
+      "num": 47,
+      "text": "Brown TC, Tran IC, Backos DS, Esteban JA. NMDA Receptor-Dependent Activation of the Small GTPase Rab5 Drives the Removal of Synaptic AMPA Receptors during Hippocampal LTD. Neuron. 2005;45:81–94. doi:10.1016/j.neuron.2004.12.023"
+    },
+    {
+      "num": 48,
+      "text": "Hoogenraad CC, Popa I, Futai K, Sanchez-Martinez E, Wulf PS, van Vlijmen T, et al. Neuron Specific Rab4 Effector GRASP-1 Coordinates Membrane Specialization and Maturation of Recycling Endosomes. PLoS Biology. 2010;8:e1000283. doi:10.1371/journal.pbio.1000283"
+    },
+    {
+      "num": 49,
+      "text": "Linford A, Yoshimura S, Bastos RN, Langemeyer L, Gerondopoulos A, Rigden DJ, et al. Rab14 and Its Exchange Factor FAM116 Link Endocytic Recycling and Adherens Junction Stability in Migrating Cells. Developmental Cell. 2012;22:952–66. doi:10.1016/j.devcel.2012.04.010"
+    },
+    {
+      "num": 50,
+      "text": "Pellinen T, Arjonen A, Vuoriluoto K, Kallio K, Fransen JAM, Ivaska J. Small GTPase Rab21 regulates cell adhesion and controls endosomal traffic of β1-integrins. The Journal of Cell Biology. 2006;173:767–80. doi:10.1083/jcb.200509019"
+    },
+    {
+      "num": 51,
+      "text": "Berkovic SF, Dibbens LM, Oshlack A, Silver JD, Katerelos M, Vears DF, et al. Array-Based Gene Discovery with Three Unrelated Subjects Shows SCARB2/LIMP-2 Deficiency Causes Myoclonus Epilepsy and Glomerulosclerosis. The American Journal of Human Genetics. 2008;82:673–84. doi:10.1016/j.ajhg.2007.12.019"
+    },
+    {
+      "num": 52,
+      "text": "Sprecher E, Ishida-Yamamoto A, Mizrahi-Koren M, Rapaport D, Goldsher D, Indelman M, et al. A Mutation in SNAP29, Coding for a SNARE Protein Involved in Intracellular Trafficking, Causes a Novel Neurocutaneous Syndrome Characterized by Cerebral Dysgenesis, Neuropathy, Ichthyosis, and Palmoplantar Keratoderma. The American Journal of Human Genetics. 2005;77:242–51. doi:10.1086/432556"
+    },
+    {
+      "num": 53,
+      "text": "Itakura E, Kishi-Itakura C, Mizushima N. The Hairpin-type Tail-Anchored SNARE Syntaxin 17 Targets to Autophagosomes for Fusion with Endosomes/Lysosomes. Cell. 2012;151:1256–69. doi:10.1016/j.cell.2012.11.001"
+    },
+    {
+      "num": 54,
+      "text": "Kanehisa M, Furumichi M, Sato Y, Kawashima M, Ishiguro-Watanabe M. KEGG for taxonomy-based analysis of pathways and genomes. Nucleic Acids Res. 2023;51:D587–92. doi:10.1093/nar/gkac963"
+    },
+    {
+      "num": 55,
+      "text": "Brenner M, Johnson AB, Boespflug-Tanguy O, Rodriguez D, Goldman JE, Messing A. Mutations in GFAP, encoding glial fibrillary acidic protein, are associated with Alexander disease. Nature Genetics. 2001;27:117–20. doi:10.1038/83679"
+    },
+    {
+      "num": 56,
+      "text": "NCBI Gene Expression Omnibus. GSE1156: NINDS Rat Hippocampus Seizures. NCBI Gene Expression Omnibus. 2004."
+    },
+    {
+      "num": 57,
+      "text": "Conte G, Parras A, Alves M, Ollà I, De Diego-Garcia L, Beamer E, et al. High concordance between hippocampal transcriptome of the mouse intra-amygdala kainic acid model and human temporal lobe epilepsy. Epilepsia. 2020;61:2795–810. doi:10.1111/epi.16714"
+    },
+    {
+      "num": 58,
+      "text": "NCBI Gene Expression Omnibus. GSE122228: Identification of differentially expressed genes in the hippocampus in the intraamygdala kainic acid mouse model of status epilepticus. NCBI Gene Expression Omnibus. 2018."
+    },
+    {
+      "num": 59,
+      "text": "Wilson DN, Chung H, Elliott RC, Bremer E, George D, Koh S. Microarray Analysis of Postictal Transcriptional Regulation of Neuropeptides. J Mol Neurosci. 2005;25:285–98. doi:10.1385/jmn:25:3:285"
+    },
+    {
+      "num": 60,
+      "text": "NCBI Gene Expression Omnibus. GSE1831: Temporal analysis of P15 hippocampus in kainate-induced seizures. Koh-2K08NS002068-04. NCBI Gene Expression Omnibus. 2004."
+    },
+    {
+      "num": 61,
+      "text": "NCBI Gene Expression Omnibus. GSE1834: Temporal analysis of hippocampus in kainate-induced seizures. Koh-7K08NS002068-05-3. NCBI Gene Expression Omnibus. 2004."
+    },
+    {
+      "num": 62,
+      "text": "NCBI Gene Expression Omnibus. GSE47752: Transcriptional profiling of dentate granule cells in 4 rat epilepsy models. NCBI Gene Expression Omnibus. 2013."
+    },
+    {
+      "num": 63,
+      "text": "Bot AM, Dębski KJ, Lukasiuk K. Alterations in miRNA Levels in the Dentate Gyrus in Epileptic Rats. PLoS One. 2013;8:e76051. doi:10.1371/journal.pone.0076051"
+    },
+    {
+      "num": 64,
+      "text": "NCBI Gene Expression Omnibus. GSE49849: Alterations in mRNA levels in the dentate gyrus in epileptic rats. NCBI Gene Expression Omnibus. 2013."
+    },
+    {
+      "num": 65,
+      "text": "Akahoshi N, Murashima YL, Himi T, Ishizaki Y, Ishii I. Increased expression of the lysosomal protease cathepsin S in hippocampal microglia following kainate-induced seizures. Neurosci Lett. 2007;429:136–41. doi:10.1016/j.neulet.2007.10.007"
+    },
+    {
+      "num": 66,
+      "text": "NCBI Gene Expression Omnibus. GSE213393: RNA sequencing of the mouse dentate gyrus in temporal lobe epilepsy. NCBI Gene Expression Omnibus. 2022."
+    },
+    {
+      "num": 67,
+      "text": "NCBI Gene Expression Omnibus. GSE50079: Deep sequencing reveals increased DNA methylation in chronic rat epilepsy (mRNA-seq). NCBI Gene Expression Omnibus. 2013."
+    },
+    {
+      "num": 68,
+      "text": "Yan BR, Li T, Coyaud E, Laurent EMN, St-Germain J, Zhou Y, Kim PK, Raught B, Brumell JH. C5orf51 is a component of the MON1-CCZ1 complex and controls RAB7A localization and stability during mitophagy. Autophagy. 2022;18(4):829-840. doi:10.1080/15548627.2021.1960116"
+    },
+    {
+      "num": 69,
+      "text": "Varvel NH, Neher JJ, Bosch A, Wang W, Ransohoff RM, Miller RJ, Dingledine R. Infiltrating monocytes promote brain inflammation and exacerbate neuronal damage after status epilepticus. Proc Natl Acad Sci U S A. 2016;113(38):E5665–74. doi:10.1073/pnas.1604263113"
+    },
+    {
+      "num": 70,
+      "text": "Ravizza T, Gagliardi B, Noé F, Boer K, Aronica E, Vezzani A. Innate and adaptive immunity during epileptogenesis and spontaneous seizures: evidence from experimental models and human temporal lobe epilepsy. Neurobiol Dis. 2008;29(1):142–60. doi:10.1016/j.nbd.2007.08.012"
+    },
+    {
+      "num": 71,
+      "text": "Vinet J, van Weering HRJ, Heinrich A, Kälin RE, Wegner A, Brouwer N, et al. Neuroprotective function for ramified microglia in hippocampal excitotoxicity. J Neuroinflammation. 2012;9:27. doi:10.1186/1742-2094-9-27"
+    },
+    {
+      "num": 72,
+      "text": "Covolan L, Mello LE. Temporal profile of neuronal injury following pilocarpine or kainic acid-induced status epilepticus. Epilepsy Res. 2000;39(2):133–52. doi:10.1016/s0920-1211(99)00119-9"
+    },
+    {
+      "num": 73,
+      "text": "Perlson E, Hanz S, Ben-Yaakov K, Segal-Ruder Y, Seger R, Fainzilber M. Vimentin-dependent spatial translocation of an activated MAP kinase in injured nerve. Neuron. 2005;45(5):715–26. doi:10.1016/j.neuron.2005.01.023"
+    },
+    {
+      "num": 74,
+      "text": "Geppert M, Bolshakov VY, Siegelbaum SA, Takei K, De Camilli P, Hammer RE, et al. The role of Rab3A in neurotransmitter release. Nature. 1994;369:493–7. doi:10.1038/369493a0"
+    },
+    {
+      "num": 75,
+      "text": "Coleman WL, Bykhovskaia M. Cooperative regulation of neurotransmitter release by Rab3a and synapsin II. Mol Cell Neurosci. 2010;44:190–200. doi:10.1016/j.mcn.2010.03.007"
+    },
+    {
+      "num": 76,
+      "text": "Feliciano P, Andrade R, Bykhovskaia M. Synapsin II and Rab3a cooperate in the regulation of epileptic and synaptic activity in the CA1 region of the hippocampus. J Neurosci. 2013;33:18319–30. doi:10.1523/jneurosci.5293-12.2013"
+    },
+    {
+      "num": 77,
+      "text": "NCBI Gene. RIMOC1, RAB7A interacting MON1-CCZ1 complex subunit 1. Homo sapiens. Gene ID 285636. Also known as C5orf51. Accessed 10 December 2026."
+    }
+  ],
+  "supplementary_figures": [
+    {
+      "num": "S1",
+      "title": "Neuroinflammatory and lysosomal gene expression panel and cross-study trajectories",
+      "legend": "A Heatmap of the complete 43-gene neuroinflammatory, microglial, and lysosomal reference panel across six mouse hippocampal contexts arranged by elapsed time post-insult (8 h bulk, 24 h NeuN+ contralateral, 24 h NeuN− contralateral [purple outline], 7 d bulk ipsilateral, 14 d bulk, and chronic 28 d bulk contralateral). Heatmap color scale encodes source log2 fold change from −4 (blue) to +4 (gold/orange); black dots indicate source adjusted P < 0.05; light gray cells denote unavailable measurements. The purple box highlights the sorted NeuN− nonneuronal fraction at 24 h post-kainate (GSE153976). B, C Longitudinal cross-study expression trajectories for Ctsb (B) and Lgals3 (C) across rat and mouse seizure models plotted on a logarithmic elapsed time axis (6 h to 28 d post-insult). Y-axis indicates source log2 fold change. Error whiskers represent source model standard errors (SE). Point symbols distinguish experimental cohorts and GEO accessions (GSE1834, GSE1831, GSE122228, GSE1156, GSE47752 pilocarpine/SSSE/kainate, GSE73878, GSE49849); symbol shading denotes statistical significance: open circles (P ≥ 0.05), light filled circles (0.01 ≤ P < 0.05), medium filled circles (0.001 ≤ P < 0.01), dark filled circles (P < 0.001); squares and triangles differentiate model and hemisphere conditions. Dashed connector lines represent descriptive stratum-specific trends and do not indicate repeated measurements within the same animals.",
+      "image": "assets/figures/Supplement_S1_Lysosomal_Trajectories.png"
+    },
+    {
+      "num": "S2",
+      "title": "Immediate-early and activity-dependent gene expression across rodent seizure contexts",
+      "legend": "Heatmaps displaying differential expression of the predefined 35-gene immediate-early and activity-regulated panel across mouse and rat seizure contexts. A Mouse hippocampal contexts across six experimental conditions: acute 8 h bulk, 24 h NeuN+ contralateral, 24 h NeuN− contralateral (purple outline), 7 d bulk ipsilateral, 14 d bulk, and chronic 28 d bulk contralateral (black outline). B Rat hippocampal contexts across 16 experimental contrasts spanning postnatal day 15 (P15) kainate (6 h, 1 d), adult P30 kainate (1 h, 6 h, 1 d, 10 d), adult kainate (GSE1156 1 d), pilocarpine (1 d, 3 d, 10 d), self-sustaining status epilepticus (SSSE; 1 d, 3 d, 10 d), and perforant path electrical stimulation (7 d). Colors represent source log2 fold change from −4 (blue) to +4 (gold/orange); black dots denote source adjusted P < 0.05; light gray cells denote unavailable genes. Prominent early induction (e.g., Fos, Arc, Egr1, Bdnf, Nptx2) resolves by chronic time points (e.g., 28 d contralateral mouse), highlighting temporal divergence from structural and lysosomal remodeling.",
+      "image": "assets/figures/Supplement_S2_Immediate_Early_Context.png"
+    },
+    {
+      "num": "S3A",
+      "title": "Matched-gene rainforest confidence distributions and multi-study longitudinal time courses",
+      "legend": "Combined rainforest confidence-density distributions and longitudinal cross-study time courses for eight representative genes selected from cross-species and pathway analyses: Supplementary Figure S3A: LAMP2 (A1–A3), FCGR2B (B1–B3), CYBA (C1–C3), and CTSB (D1–D3). Supplementary Figure S3B: HSPA1B (E1–E3), JUNB (F1–F3), SERPINA3N (G1–G3), and IFITM3 (H1–H3). Within each gene panel: Subpanels 1 and 2 (Rainforest plots): Meta-analytic rainforest displays illustrating source log2 fold change (points), 95% confidence intervals, and confidence-reference curves across mouse (subpanel 1: GSE122228 8 h, 14 d; GSE73878 7 d ipsilateral, 28 d contralateral) and rat (subpanel 2: GSE1831 6 h, 1 d; GSE1834 6 h, 1 d, 10 d) cohorts. Annotated text indicates exact source log2 fold change and adjusted P values; vertical dotted lines indicate zero effect. Subpanel 3 (Harmonized longitudinal time courses): Integrated time-course trajectories plotting source log2 fold change against time post-insult on a logarithmic scale (6 h to 28 d). Point symbols correspond to specific GEO accessions and seizure models; marker shading indicates statistical significance levels (P ≥ 0.05 to P < 0.001); error whiskers indicate source model SEs; dashed connector lines illustrate descriptive within-cohort/within-stratum trends.",
+      "image": null
+    },
+    {
+      "num": "S3B",
+      "title": "Matched-gene rainforest confidence distributions and multi-study longitudinal time courses",
+      "legend": "Panels E–H show HSPA1B, JUNB, SERPINA3N and IFITM3. The confidence distributions and time-course plots use the same encodings as S3A. Each line joins compatible observations within a study.",
+      "image": null
+    },
+    {
+      "num": "S4",
+      "title": "Cross-species and cellular compartment effect concordance across neuronal and regional seizure contexts",
+      "legend": "Concordance scatter plots evaluating directional consistency of differential gene expression across species, cellular compartments, and experimental models: A Human temporal neocortex NeuN+ neuronal nuclei (GSE140393; X-axis) versus mouse hippocampal NeuN+ neuronal nuclei at 24 h post-kainate (GSE153976; Y-axis) across 9,829 shared background genes (11 both up, 6 both down, 22 opposed). Reference panel members (56 genes) are marked with open squares; candidate input genes (11 genes) are marked with black open circles. B Human NeuN+ neuronal nuclei (GSE140393; X-axis) versus mouse NeuN− nonneuronal nuclei at 24 h (GSE153976; Y-axis) across 9,852 shared background genes (6 both up, 1 both down, 10 opposed). C Within-cohort cell fraction comparison at 24 h post-kainate (GSE153976) plotting mouse NeuN− nonneuronal log2FC (X-axis) against mouse NeuN+ neuronal log2FC (Y-axis) across 22,063 shared genes (147 both up, 6 both down, 1 opposed). Reference panel members (73 genes) and candidate input genes (22 genes) are overlaid. Prominent gliosis markers (Gfap, Vim, Spp1, Lgals3, Lcn2, Serpina3n) show substantial concordance between fractions within the same injured tissue. D Cross-study concordance between two independent acute rat hippocampal kainate experiments at 24 h post-insult in P15 animals comparing GSE1156 (X-axis) against GSE1831 (Y-axis) across 4,802 shared genes (16 both up, 0 both down, 0 opposed). Symbol encodings: Orange upward triangles indicate both-up joint significance; blue downward triangles indicate both-down joint significance; pink diamonds indicate opposed joint significance (requiring both source adjusted P < 0.05); gray dots represent other shared tested background genes.",
+      "image": "assets/figures/Supplement_S4_Concordance_Context.png"
+    },
+    {
+      "num": "S5",
+      "title": "Hierarchical Bayesian forecasting structure, context-gene predictions, and prior sensitivity analysis",
+      "legend": "Harmonized evaluation of the Bayesian forecasting framework across ten selected benchmark context genes, matching the model settings, frozen parameter estimates, and interval conventions used in Figure 5. A (Evidence flow and inferential stages): Three-stage hierarchical architecture separating prior estimation, likelihood evidence, and external testing: Historical effects (Prior): Prior distributions estimated across three independent rodent source families: GSE213393 (mouse contralateral dentate gyrus, day 14), GSE198498 (mouse hippocampus, 36 h), and GSE50079 (rat dorsal hippocampus, day 84), establishing gene-specific empirical mean and variance parameters with an added transport uncertainty allowance of 0.5 log2FC. Rodent effects (Likelihood): Data likelihood updated using 7–8 eligible rodent contrast families per gene (requiring ≥3 distinct biological cohorts), evaluating new-cohort latent predictive distributions under identical frozen fits as Figure 5. Human neurons (External test): Donor-level pan-neuronal pseudobulk from the Epilepsy19 snRNA-seq resource (8 surgical TLE donors vs. 8 autopsy controls; 23,039 tested genes) used for retrospective predictive scoring. B (Forecast distributions versus observed neuronal effects): Comparison of latent-effect forecasts and external observations across ten context genes (C3, GFAP, GRIA2, GRN, PTGS2, SCN8A, SLC6A1, SPP1, STAT3, VIM): Default prior (light gray open circles): 95% central latent-effect predictive intervals under a default Normal(0, 1²) coefficient prior. Historical prior (teal open circles): 95% central latent-effect predictive intervals under the empirical historical prior. Both forecast intervals incorporate between-cohort heterogeneity (τ) and a human target transport standard deviation of 0.5 log2FC. External observations (purple diamonds): Point estimates and pointwise 95% moderated-t intervals from Epilepsy19 pan-neuronal pseudobulk. The plot uses filled diamonds for source adjusted P < 0.05 and open diamonds for the other measured genes. C3, GRIA2, PTGS2 and VIM are drawn with filled diamonds. SOCS3 lacked an eligible external neuronal observation and is retained in the complete inventory tables; C3 retains its default prior fit. C (Sensitivity to prior specification): Predictive log-score differences for the ten context genes evaluated relative to the default fitted model (vertical dotted line at zero): Historical prior (filled teal circles): Log-score change when replacing the default prior with the historical prior. Positive values favor the historical prior (e.g., PTGS2, +0.16 natural-log units; SPP1, +0.04; STAT3, +0.03). Doubled historical SD (open circles): Log-score change under the sensitivity variant multiplying historical prior standard deviation by two (multiplying variance by four). Summary performance: Across the ten context genes, the mean historical-minus-default log-score difference was +0.024 natural-log units. Observation-noise 95% predictive interval coverage (accounting for external measurement error) was 9/10 (90%) under both default and historical priors.",
+      "image": "assets/figures/Supplement_S5_Bayesian_Sensitivity.png"
+    }
+  ]
+}
